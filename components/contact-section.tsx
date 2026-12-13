@@ -5,11 +5,12 @@ import { SectionHeader } from "@/components/rpg/section-header"
 import { Reveal } from "@/components/rpg/reveal"
 import { PeekingCat } from "@/components/rpg/peeking-cat"
 import { Tilt } from "@/components/rpg/tilt"
+import { portfolioContact } from "@/lib/portfolio-contact"
 
 const choices = [
-  { href: "mailto:choudhrymuhammad73@gmail.com", label: "Email Me", Icon: Mail, external: false },
-  { href: "https://www.linkedin.com/in/shehwar-choudhry-7528aa295/", label: "LinkedIn", Icon: Linkedin, external: true },
-  { href: "https://github.com/MuhammadChoudhry1", label: "GitHub", Icon: Github, external: true },
+  { href: `mailto:${portfolioContact.email}`, label: "Email Me", Icon: Mail, external: false },
+  { href: portfolioContact.linkedIn, label: "LinkedIn", Icon: Linkedin, external: true },
+  { href: portfolioContact.github, label: "GitHub", Icon: Github, external: true },
 ]
 
 export function ContactSection() {
@@ -42,10 +43,10 @@ export function ContactSection() {
                   <p className="font-pixel text-xs uppercase tracking-wider text-muted-foreground">Email</p>
                   <div>
                     <a
-                      href="mailto:choudhrymuhammad73@gmail.com"
+                      href={`mailto:${portfolioContact.email}`}
                       className="text-parchment hover:text-gold transition-colors break-all"
                     >
-                      choudhrymuhammad73@gmail.com
+                      {portfolioContact.email}
                     </a>
                   </div>
                 </div>
@@ -56,8 +57,8 @@ export function ContactSection() {
                 <div>
                   <p className="font-pixel text-xs uppercase tracking-wider text-muted-foreground">Phone</p>
                   <div>
-                    <a href="tel:+447888270128" className="text-parchment hover:text-gold transition-colors">
-                      07888 270128
+                    <a href={`tel:${portfolioContact.phone}`} className="text-parchment hover:text-gold transition-colors">
+                      {portfolioContact.phoneLabel}
                     </a>
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
-import { AlertTriangle, ExternalLink, Github, Trophy } from "lucide-react"
+import { AlertTriangle, ExternalLink, Gamepad2, Github, Trophy } from "lucide-react"
 import { SceneBackdrop } from "@/components/rpg/scenes"
 import { PopHero } from "@/components/rpg/pop-hero"
 import { SectionHeader } from "@/components/rpg/section-header"
@@ -13,27 +13,34 @@ const projects = [
   {
     title: "Personal Finance Application",
     description:
-      "Full-stack finance app with expense tracking and savings analytics. Integrated a machine learning model to predict savings outcomes and implemented Power BI dashboards for data visualization.",
+      "For my final-year project, I built an app that tracks expenses automatically and uses past spending to predict future savings. I made interactive Power BI dashboards to show spending patterns and financial trends.",
     technologies: ["Python", "Machine Learning", "SQL", "React Native", "Docker", "Power BI"],
     github: "https://github.com/MuhammadChoudhry1/financeApp",
     image: "/image.png",
   },
   {
-    title: "Color Palette Generator",
+    title: "Colour Palette Generator",
     description:
-      "Advanced color palette generator with glassmorphism design, built entirely with Python's standard library. Features HSV-based color scheme generation, interactive swatches with clipboard integration, custom gradients, and animated notifications. Generates complementary, analogous, triadic, split complementary, and monochromatic color schemes with real-time preview.",
-    technologies: ["Python", "Tkinter", "Colorsys", "HSV Color Manipulation", "GUI Design"],
+      "A Python desktop app that builds complementary, monochromatic and analogous palettes from a colour you choose. You can preview the changes as you make them and copy a colour with one click.",
+    technologies: ["Python", "Tkinter", "HSL/HSV"],
     github: "https://github.com/MuhammadChoudhry1/colour-palette-generator",
     image: "/Screenshot 2026-01-15 085222.png",
   },
   {
     title: "Abafoteq Corporate Website",
     description:
-      "Modern, responsive corporate website for Abafoteq Ltd to showcase services, projects, and company profile. Optimized for performance, usability, and cross-device compatibility.",
-    technologies: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+      "I built a responsive website for Abafoteq Ltd to show its services and projects. I designed the layout around the company's branding and optimised it to work across devices.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
     link: "https://abafoteq.com/",
     note: "This website has since been taken down by its owner, so the live link may not load.",
     image: "/Screenshot 2026-01-15 011041.png",
+  },
+  {
+    title: "Dead City: Mutant Zombies",
+    description:
+      "A 3D zombie survival game with NavMesh-driven enemies, waves, a HUD and saved progress. I built a C# map generator for the Unity Editor and used Python in Blender to create low-poly assets for the game.",
+    technologies: ["Unity 6", "C#", "Blender", "Python"],
+    image: null,
   },
   {
     title: "Professional Portfolio Website",
@@ -126,12 +133,18 @@ export function ProjectsSection() {
                       {index === 1 && onStage && <PeekingCat className="right-8" delay={1200} />}
                       <div inert={!onStage} className="relative z-[2] flex flex-1 flex-col">
                         <div className="m-4 mb-0 mt-6 overflow-hidden rounded-[4px] border-[3px] border-black shadow-[0_0_0_2px_var(--gold-dim)] bg-[#0b0e24]">
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            draggable={false}
-                            className="w-full h-52 sm:h-64 object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                          />
+                          {project.image ? (
+                            <img
+                              src={project.image}
+                              alt={project.title}
+                              draggable={false}
+                              className="w-full h-52 sm:h-64 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div aria-hidden className="grid h-52 place-items-center bg-[radial-gradient(ellipse_at_center,#30264b,#0b0e24_75%)] sm:h-64">
+                              <Gamepad2 className="h-20 w-20 text-gold/80" strokeWidth={1.5} />
+                            </div>
+                          )}
                         </div>
                         <div className="p-5 sm:p-7 flex flex-col flex-1">
                           <h3 className="font-pixel text-2xl sm:text-3xl mb-3 text-parchment">{project.title}</h3>

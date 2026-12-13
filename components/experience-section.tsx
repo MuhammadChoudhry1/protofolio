@@ -13,36 +13,39 @@ const experiences = [
     company: "BT Group",
     period: "Aug 2025 – Present",
     location: "Belfast",
-    description:
-      "Resolved complex billing and account issues, including bereavement support. Used internal systems (Cloud 9, Back Office) to manage and track customer inquiries efficiently.",
-    technologies: ["Cloud 9", "Back Office", "Customer Support", "Problem Solving"],
+    highlights: [
+      {
+        title: "Billing Department",
+        points: [
+          "Raised first contact resolution from 60% to 85% by resolving complex customer enquiries.",
+          "Handled billing, account and bereavement enquiries, using Cloud 9 and Back Office to track cases.",
+        ],
+      },
+      {
+        title: "Connections Department",
+        points: [
+          "Troubleshoot broadband, landline and Digital Voice faults, and support BT, EE and New IT systems.",
+          "Investigate failed orders and system errors, and work with technical teams, Openreach and suppliers to resolve faults and track escalations.",
+        ],
+      },
+    ],
+    technologies: ["Cloud 9", "Back Office", "Fault Diagnosis", "Escalations"],
   },
   {
     role: "Customer Service Advisor",
-    company: "BT Group",
-    period: "Jul 2024 – Feb 2025",
-    location: "Belfast",
-    description:
-      "Resolved complex billing and account issues, including bereavement support. Used internal systems (Cloud 9, Back Office) to manage and track customer inquiries efficiently.",
-    technologies: ["Cloud 9", "Back Office", "Customer Support", "Problem Solving"],
-  },
-  {
-    role: "Customer Service Advisor",
-    company: "First Source Solutions Ltd",
+    company: "Firstsource Solutions Ltd",
     period: "Jun 2022 – Oct 2022",
     location: "Belfast",
-    description:
-      "Handled payment arrangements and account support for customers. Maintained accurate customer data while ensuring compliance with data protection regulations.",
-    technologies: ["Account Management", "Data Protection", "Customer Relations"],
-  },
-  {
-    role: "Operator & Health & Safety Ambassador",
-    company: "Amazon Logistics",
-    period: "May 2022 – Jun 2022",
-    location: "Belfast",
-    description:
-      "Managed trailer inventory via Yard Management System (YMS). Acted as Health & Safety Ambassador for yard operations, ensuring compliance and safety protocols.",
-    technologies: ["YMS", "Logistics", "Health & Safety", "Operations"],
+    highlights: [
+      {
+        title: "Customer Accounts",
+        points: [
+          "Negotiated tailored payment plans and resolved complex account enquiries.",
+          "Supported debt recovery and account maintenance while handling sensitive customer data in line with GDPR.",
+        ],
+      },
+    ],
+    technologies: ["Payment Plans", "Account Management", "Data Protection"],
   },
 ]
 
@@ -167,7 +170,16 @@ export function ExperienceSection() {
                     <p className="font-mono text-sm text-gold/90 mt-1">{exp.period}</p>
                   </div>
                 </div>
-                <p className="text-muted-foreground mb-5 leading-relaxed">{exp.description}</p>
+                <div className="mb-5 space-y-4">
+                  {exp.highlights.map(({ title, points }) => (
+                    <div key={title}>
+                      <h4 className="font-pixel text-lg text-parchment">{title}</h4>
+                      <ul className="mt-1 list-disc space-y-1 pl-5 leading-relaxed text-muted-foreground">
+                        {points.map((point) => <li key={point}>{point}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-pixel text-xs uppercase tracking-wider text-gold/80 mr-1">Rewards</span>
                   {exp.technologies.map((tech) => (

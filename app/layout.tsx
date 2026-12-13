@@ -11,7 +11,7 @@ const pixelify = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixelify"
 export const metadata: Metadata = {
   title: "Muhammad Choudhry - Computer Science Graduate",
   description:
-    "Portfolio of Muhammad Choudhry, a passionate Computer Science graduate specializing in full-stack development, data analysis, and modern web technologies.",
+    "Portfolio and CV of Muhammad Choudhry, a computer science graduate in Belfast. Explore my web, mobile, data and Unity projects, education, and experience.",
   icons: {
     icon: "/favicon.png",
   },

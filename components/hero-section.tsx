@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react"
-import { Github, Linkedin, Mail } from "lucide-react"
+import { FileDown, Github, Linkedin, Mail } from "lucide-react"
 import { Typewriter } from "@/components/rpg/typewriter"
 import { PanelCat } from "@/components/rpg/panel-cat"
 import { Tilt } from "@/components/rpg/tilt"
+import { portfolioContact } from "@/lib/portfolio-contact"
 
 const attributes = [
   { label: "Home", value: "Belfast, UK" },
@@ -17,9 +18,9 @@ const bars = [
 ]
 
 const socials = [
-  { href: "https://github.com/MuhammadChoudhry1", label: "GitHub", Icon: Github, external: true },
-  { href: "https://www.linkedin.com/in/shehwar-choudhry-7528aa295/", label: "LinkedIn", Icon: Linkedin, external: true },
-  { href: "mailto:choudhrymuhammad73@gmail.com", label: "Email", Icon: Mail, external: false },
+  { href: portfolioContact.github, label: "GitHub", Icon: Github, external: true },
+  { href: portfolioContact.linkedIn, label: "LinkedIn", Icon: Linkedin, external: true },
+  { href: `mailto:${portfolioContact.email}`, label: "Email", Icon: Mail, external: false },
 ]
 
 export function HeroSection() {
@@ -88,16 +89,20 @@ export function HeroSection() {
           <span className="rpg-tab">Muhammad</span>
           <Typewriter
             className="text-lg sm:text-xl leading-relaxed text-parchment/90"
-            text="Passionate about software development, data analysis, and full-stack web applications with strong programming experience gained through academic studies."
+            text="I'm a computer science graduate in Belfast. I build web and mobile apps, work with data, and make games in Unity."
           />
         </Tilt>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4 pt-2">
           <a href="#about" className="pixel-btn">
             <span className="blink">▶</span> Press Start
           </a>
           <a href="#contact" className="pixel-btn pixel-btn-ghost">
             Contact
+          </a>
+          <a href="/muhammad-choudhry-cv.pdf" download className="pixel-btn pixel-btn-ghost">
+            <FileDown className="h-5 w-5" aria-hidden />
+            Download CV
           </a>
           <div className="flex items-center gap-3 sm:ml-4">
             {socials.map(({ href, label, Icon, external }) => (
