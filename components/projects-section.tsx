@@ -16,15 +16,17 @@ const projects = [
       "For my final-year project, I built an app that tracks expenses automatically and uses past spending to predict future savings. I made interactive Power BI dashboards to show spending patterns and financial trends.",
     technologies: ["Python", "Machine Learning", "SQL", "React Native", "Docker", "Power BI"],
     github: "https://github.com/MuhammadChoudhry1/financeApp",
-    image: "/image.png",
+    image: "/projects/finance.png",
+    imageAlt: "FinanceApp's current dashboard with sample transactions and spending charts",
   },
   {
     title: "Colour Palette Generator",
     description:
-      "A Python desktop app that builds complementary, monochromatic and analogous palettes from a colour you choose. You can preview the changes as you make them and copy a colour with one click.",
+      "A Python desktop app that builds palettes from a colour you choose. The updated Colour Studio shows how each palette looks in typography, buttons, and charts, with light and dark previews.",
     technologies: ["Python", "Tkinter", "HSL/HSV"],
     github: "https://github.com/MuhammadChoudhry1/colour-palette-generator",
-    image: "/Screenshot 2026-01-15 085222.png",
+    image: "/projects/palette.png",
+    imageAlt: "Colour Studio showing a triadic palette and its live preview",
   },
   {
     title: "Abafoteq Corporate Website",
@@ -32,15 +34,17 @@ const projects = [
       "I built a responsive website for Abafoteq Ltd to show its services and projects. I designed the layout around the company's branding and optimised it to work across devices.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
     link: "https://abafoteq.com/",
-    note: "This website has since been taken down by its owner, so the live link may not load.",
+    note: "Archived screenshot. The website was taken down by its owner.",
     image: "/Screenshot 2026-01-15 011041.png",
+    imageAlt: "Archived screenshot of the Abafoteq homepage",
   },
   {
     title: "Dead City: Mutant Zombies",
     description:
       "A 3D zombie survival game with NavMesh-driven enemies, waves, a HUD and saved progress. I built a C# map generator for the Unity Editor and used Python in Blender to create low-poly assets for the game.",
     technologies: ["Unity 6", "C#", "Blender", "Python"],
-    image: "/dead-city-cover.svg",
+    image: "/projects/dead-city.png",
+    imageAlt: "Gameplay from the Dead City map showing the street and survival HUD",
   },
   {
     title: "Professional Portfolio Website",
@@ -48,17 +52,12 @@ const projects = [
       "Modern, responsive portfolio website built with Next.js and TypeScript. Features smooth animations, dark mode support, and optimized performance. Showcases projects, skills, and professional experience with an elegant, accessible design.",
     technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Vercel"],
     github: "https://github.com/MuhammadChoudhry1/protofolio",
-    image: "/Screenshot 2026-01-15 012325.png",
+    image: "/projects/portfolio.png",
+    imageAlt: "The current pixel-art portfolio homepage with its harbour scene and character card",
   },
 ]
 
 const n = projects.length
-
-// Where a card sits relative to the one on stage: 0 centre, ±1 either side, anything else tucked away behind
-const offsetOf = (index: number, active: number) => {
-  const raw = (index - active + n) % n
-  return raw > n / 2 ? raw - n : raw
-}
 
 export function ProjectsSection() {
   const [active, setActive] = useState(0)
@@ -87,91 +86,87 @@ export function ProjectsSection() {
     if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1))
   }
 
+  const project = projects[active]
+
   return (
-    <section id="projects" data-theme="desert" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+    <section id="projects" data-theme="desert" className="relative overflow-hidden px-5 pt-24 pb-52 sm:px-8 lg:pt-28 lg:pb-64">
       <SceneBackdrop scene="desert" />
-      <div className="container mx-auto relative z-20 max-w-6xl">
+      <div className="relative z-20 mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Featured Projects"
           title="Achievements Unlocked"
-          subtitle="A showcase of my technical work and professional contributions"
+          subtitle="Websites, apps, and games I've built."
+          align="left"
+          className="mb-9"
         />
 
         <Reveal>
-          <div
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Projects"
-            onKeyDown={onKeyDown}
-            className="relative pt-10"
-          >
-            {/* The adventurer hides behind the card on stage */}
-            <div className="absolute inset-x-0 top-10 mx-auto w-full max-w-2xl">
-              <PopHero from="up" line="Check out my loot!" className="right-12" />
-            </div>
+          <div role="region" aria-roledescription="carousel" aria-label="Projects" onKeyDown={onKeyDown}>
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+              <div className="flex gap-2 overflow-x-auto p-1 pb-3 lg:flex-col lg:overflow-visible lg:p-0" role="group" aria-label="Choose a project">
+                {projects.map(({ title }, index) => (
+                  <button
+                    key={title}
+                    type="button"
+                    aria-label={`Show ${title}`}
+                    aria-current={index === active}
+                    onClick={() => go(index)}
+                    className="project-select"
+                  >
+                    {title}
+                  </button>
+                ))}
+              </div>
 
-            <div className="stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipeStart.current = null)}>
-              {projects.map((project, index) => {
-                const offset = offsetOf(index, active)
-                const onStage = offset === 0
-                return (
+              <div className="relative">
+                <div className="absolute inset-x-0 top-0">
+                  <PopHero from="up" line="Check out my loot!" className="right-12" />
+                </div>
+                <div className="stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipeStart.current = null)}>
                   <div
-                    key={project.title}
-                    className="stage-slide"
-                    data-offset={offset}
-                    data-cat-skip={onStage ? undefined : ""}
+                    className="w-full"
+                    data-offset="0"
                     role="group"
                     aria-roledescription="slide"
-                    aria-label={`${index + 1} of ${n}: ${project.title}`}
-                    aria-hidden={!onStage}
+                    aria-label={`${active + 1} of ${n}: ${project.title}`}
                   >
-                    <Tilt as="article" max={onStage ? 4 : 0} className="rpg-panel rpg-panel-bright h-full flex flex-col group">
-                      <span className="rpg-tab flex items-center gap-1.5 z-[3]">
-                        <Trophy className="h-3.5 w-3.5" aria-hidden />
+                    <Tilt as="article" max={2.5} className="rpg-panel journal-panel">
+                      <span className="rpg-tab z-[3] flex items-center gap-1.5">
+                        <Trophy className="size-3.5" aria-hidden />
                         Unlocked
                       </span>
-                      {index === 1 && onStage && <PeekingCat className="right-8" delay={1200} />}
-                      <div inert={!onStage} className="relative z-[2] flex flex-1 flex-col">
-                        <div className="portrait-frame m-4 mb-0 mt-6 overflow-hidden">
+                      {active === 1 && <PeekingCat className="right-8" delay={1200} />}
+                      <div key={project.title} className="swap-in relative z-[2] grid min-w-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                        <div className="m-3 mt-4 grid min-h-48 place-items-center border border-gold-dim/50 bg-ink sm:m-4 sm:min-h-56 md:m-5">
                           <img
                             src={project.image}
-                            alt={project.title}
+                            alt={project.imageAlt}
                             draggable={false}
-                            className="w-full h-52 sm:h-64 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            className="max-h-72 w-full select-none object-contain"
                           />
                         </div>
-                        <div className="p-5 sm:p-7 flex flex-col flex-1">
-                          <h3 className="font-pixel text-2xl sm:text-3xl mb-3 text-parchment">{project.title}</h3>
-                          <p className="text-muted-foreground mb-5 leading-relaxed text-sm sm:text-base">{project.description}</p>
-                          <div className="flex flex-wrap items-center gap-2 mb-6">
-                            <span className="font-pixel text-xs uppercase tracking-wider text-gold/80 mr-1">Items used</span>
-                            {project.technologies.map((tech) => (
-                              <span key={tech} className="chip">
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          {"note" in project && project.note && (
-                            <p className="mt-auto mb-4 flex items-start gap-2 rounded-[4px] border-2 border-dashed border-hp/60 bg-hp/10 px-3 py-2 text-sm text-parchment/90">
-                              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-hp" aria-hidden />
+                        <div className="flex min-w-0 flex-col p-4 pt-1 sm:p-5 md:p-6 md:pl-1">
+                          <h3 className="font-pixel text-2xl leading-tight text-parchment lg:text-3xl">{project.title}</h3>
+                          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                          <ul className="my-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
+                            {project.technologies.map((tech) => <li key={tech} className="chip">{tech}</li>)}
+                          </ul>
+                          {project.note && (
+                            <p className="mb-4 flex items-start gap-2 border-l-2 border-hp/70 bg-hp/10 px-3 py-2 text-sm text-parchment/90">
+                              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-hp" aria-hidden />
                               {project.note}
                             </p>
                           )}
-                          <div className={`flex flex-wrap gap-3 ${"note" in project && project.note ? "" : "mt-auto"}`}>
+                          <div className="mt-auto flex flex-wrap gap-3">
                             {project.github && (
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="pixel-btn pixel-btn-ghost !text-sm !px-4 !py-2"
-                              >
-                                <Github className="w-4 h-4" />
+                              <a href={project.github} target="_blank" rel="noopener noreferrer" className="pixel-btn pixel-btn-ghost !px-4 !py-2 !text-sm">
+                                <Github className="size-4" aria-hidden />
                                 View Code
                               </a>
                             )}
                             {project.link && (
-                              <a href={project.link} target="_blank" rel="noopener noreferrer" className="pixel-btn !text-sm !px-4 !py-2">
-                                <ExternalLink className="w-4 h-4" />
+                              <a href={project.link} target="_blank" rel="noopener noreferrer" className="pixel-btn !px-4 !py-2 !text-sm">
+                                <ExternalLink className="size-4" aria-hidden />
                                 Live Site
                               </a>
                             )}
@@ -179,56 +174,26 @@ export function ProjectsSection() {
                         </div>
                       </div>
                     </Tilt>
-                    {/* Clicking a card at the side brings it to the centre */}
-                    {Math.abs(offset) === 1 && (
-                      <button
-                        type="button"
-                        tabIndex={-1}
-                        aria-hidden
-                        onClick={() => go(index)}
-                        className="absolute inset-0 z-10 cursor-pointer rounded-md"
-                      />
-                    )}
                   </div>
-                )
-              })}
-            </div>
+                </div>
 
-            <div className="mt-8 flex items-center justify-center gap-4 sm:gap-6">
-              <button
-                type="button"
-                onClick={() => go(active - 1)}
-                className="pixel-btn pixel-btn-ghost !px-3 !py-2"
-                aria-label="Previous project"
-              >
-                ◀<span className="hidden sm:inline"> Prev</span>
-              </button>
-              <div className="flex items-center gap-2.5">
-                {projects.map((project, index) => (
-                  <button
-                    key={project.title}
-                    type="button"
-                    onClick={() => go(index)}
-                    aria-label={`Show ${project.title}`}
-                    aria-current={index === active}
-                    className={`h-4 w-4 rounded-[2px] border-2 border-black shadow-[2px_2px_0_#000] transition-[background-color,transform] ${
-                      index === active ? "bg-gold scale-125" : "bg-gold-dim/50 hover:bg-gold/70"
-                    }`}
-                  />
-                ))}
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <p className="font-pixel text-sm text-parchment" aria-live="polite">
+                    <span className="sr-only">Project </span>
+                    {active + 1} / {n}
+                    <span className="sr-only">: {project.title}</span>
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <button type="button" onClick={() => go(active - 1)} className="pixel-btn pixel-btn-ghost !px-3 !py-2" aria-label="Previous project">
+                      ◀ Prev
+                    </button>
+                    <button type="button" onClick={() => go(active + 1)} className="pixel-btn pixel-btn-ghost !px-3 !py-2" aria-label="Next project">
+                      Next ▶
+                    </button>
+                  </div>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => go(active + 1)}
-                className="pixel-btn pixel-btn-ghost !px-3 !py-2"
-                aria-label="Next project"
-              >
-                <span className="hidden sm:inline">Next </span>▶
-              </button>
             </div>
-            <p className="sr-only" aria-live="polite">
-              {`Project ${active + 1} of ${n}: ${projects[active].title}`}
-            </p>
           </div>
         </Reveal>
       </div>

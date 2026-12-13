@@ -7,91 +7,55 @@ import { PeekingCat } from "@/components/rpg/peeking-cat"
 import { Tilt } from "@/components/rpg/tilt"
 import { portfolioContact } from "@/lib/portfolio-contact"
 
-const choices = [
-  { href: `mailto:${portfolioContact.email}`, label: "Email Me", Icon: Mail, external: false },
-  { href: portfolioContact.linkedIn, label: "LinkedIn", Icon: Linkedin, external: true },
-  { href: portfolioContact.github, label: "GitHub", Icon: Github, external: true },
-]
-
 export function ContactSection() {
   return (
-    <section id="contact" data-theme="town" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+    <section id="contact" data-theme="town" className="relative overflow-hidden px-5 pt-24 pb-56 sm:px-8 lg:pt-28 lg:pb-72">
       <SceneBackdrop scene="town" />
-      <div className="container mx-auto relative z-20 max-w-4xl">
-        <SectionHeader eyebrow="Let's Connect" title="Join the Party" subtitle="I'd love to hear from you" />
-
-        <Reveal>
-          <div className="rpg-panel rpg-panel-bright p-6 sm:p-10">
-            <span className="rpg-tab">Muhammad</span>
-            <PopHero from="left" line="Let's team up!" className="left-2 top-20" />
-
-            <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-              <div className="portrait-frame shrink-0 h-20 w-20 flex items-center justify-center">
-                <img src="/mark.svg" alt="" width={56} height={56} />
-              </div>
-              <p className="text-lg text-parchment/90 leading-relaxed text-center sm:text-left">
-                {
-                  "I'm always interested in hearing about new opportunities, collaborations, or just chatting about technology. Feel free to reach out!"
-                }
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
-              <div className="slot !justify-start gap-3 !p-4 text-left">
-                <Mail className="h-5 w-5 text-gold shrink-0" />
-                <div className="min-w-0">
-                  <p className="font-pixel text-xs uppercase tracking-wider text-muted-foreground">Email</p>
-                  <div>
-                    <a
-                      href={`mailto:${portfolioContact.email}`}
-                      className="text-parchment hover:text-gold transition-colors break-all"
-                    >
-                      {portfolioContact.email}
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="slot !justify-start gap-3 !p-4 text-left">
-                <Phone className="h-5 w-5 text-gold shrink-0" />
-                <div>
-                  <p className="font-pixel text-xs uppercase tracking-wider text-muted-foreground">Phone</p>
-                  <div>
-                    <a href={`tel:${portfolioContact.phone}`} className="text-parchment hover:text-gold transition-colors">
-                      {portfolioContact.phoneLabel}
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="slot !justify-start gap-3 !p-4 text-left sm:col-span-2">
-                <MapPin className="h-5 w-5 text-gold shrink-0" />
-                <div>
-                  <p className="font-pixel text-xs uppercase tracking-wider text-muted-foreground">Location</p>
-                  <p className="text-parchment">Belfast, United Kingdom</p>
-                </div>
-              </div>
-            </div>
-
-            <Tilt max={6} className="rpg-panel p-5 sm:p-6 max-w-sm mx-auto">
-              <PeekingCat className="right-6" delay={900} />
-              <p className="font-pixel text-center text-gold mb-4">Send a party invite?</p>
-              <ul className="flex flex-col gap-3">
-                {choices.map(({ href, label, Icon, external }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="menu-item font-pixel text-lg text-parchment hover:text-gold flex items-center gap-3 transition-colors"
-                    >
-                      <Icon className="h-5 w-5" aria-hidden />
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Tilt>
+      <div className="relative z-20 mx-auto grid max-w-6xl items-center gap-11 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-24">
+        <div>
+          <SectionHeader
+            eyebrow="Let's Connect"
+            title="Join the Party"
+            subtitle="Get in touch about roles, collaborations, or anything I've built."
+            align="left"
+          />
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${portfolioContact.email}`} className="pixel-btn">
+              <Mail className="size-4" aria-hidden />
+              Email Me
+            </a>
+            <a href={portfolioContact.linkedIn} target="_blank" rel="noopener noreferrer" className="hero-social" aria-label="LinkedIn">
+              <Linkedin className="size-4" aria-hidden />
+            </a>
+            <a href={portfolioContact.github} target="_blank" rel="noopener noreferrer" className="hero-social" aria-label="GitHub">
+              <Github className="size-4" aria-hidden />
+            </a>
           </div>
+        </div>
+
+        <Reveal className="relative">
+          <PopHero from="left" line="Let's team up!" className="left-2 top-16" />
+          <Tilt max={2.5} className="rpg-panel journal-panel p-4 pt-5 sm:p-6">
+            <span className="rpg-tab">Contact details</span>
+            <PeekingCat className="right-5" delay={900} />
+            <dl className="divide-y divide-gold-dim/40">
+              <div className="contact-line">
+                <Mail className="size-5 text-gold" aria-hidden />
+                <dt>Email</dt>
+                <dd><a href={`mailto:${portfolioContact.email}`} className="break-all">{portfolioContact.email}</a></dd>
+              </div>
+              <div className="contact-line">
+                <Phone className="size-5 text-gold" aria-hidden />
+                <dt>Phone</dt>
+                <dd><a href={`tel:${portfolioContact.phone}`}>{portfolioContact.phoneLabel}</a></dd>
+              </div>
+              <div className="contact-line">
+                <MapPin className="size-5 text-gold" aria-hidden />
+                <dt>Location</dt>
+                <dd>Belfast, United Kingdom</dd>
+              </div>
+            </dl>
+          </Tilt>
         </Reveal>
       </div>
     </section>

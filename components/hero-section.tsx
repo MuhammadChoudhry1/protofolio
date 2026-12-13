@@ -8,7 +8,6 @@ import { Tilt } from "@/components/rpg/tilt"
 import { portfolioContact } from "@/lib/portfolio-contact"
 
 const attributes = [
-  { label: "Home", value: "Belfast, UK" },
   { label: "Guild", value: "Ulster University" },
   { label: "Status", value: "Open to new quests", live: true },
 ]
@@ -27,99 +26,82 @@ const socials = [
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+    <section className="harbour-hero relative flex min-h-svh items-center px-5 pt-28 pb-24 sm:px-8 lg:pt-24 lg:pb-32">
       <SceneBackdrop scene="title" />
-      <div className="container mx-auto relative z-20 max-w-5xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <Tilt max={2.5} className="rpg-panel rpg-panel-bright p-6 sm:p-10">
-          <span className="rpg-tab">Character</span>
-          <PanelCat className="right-8 sm:right-12" facing={-1} />
-
-          <div className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
-            <div className="mx-auto flex flex-col items-center gap-3">
-              <div className="portrait-frame relative h-36 w-36 sm:h-44 sm:w-44 p-2">
-                <AdventurerPortrait className="block h-full w-full" />
-                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 font-pixel text-xs bg-gold text-ink px-2 py-0.5 border-2 border-ink whitespace-nowrap">
-                  Lv. Graduate
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-5 text-center md:text-left">
-              <h1 className="font-pixel text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-parchment [text-shadow:3px_4px_0_var(--ink)]">
-                Muhammad <span className="text-gold">Choudhry</span>
-              </h1>
-              <p className="text-xl sm:text-2xl text-parchment/90">
-                <span className="font-pixel text-gold/80 mr-2">Class:</span>Computer Science Graduate
-              </p>
-
-              <dl className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
-                {attributes.map((attr) => (
-                  <div key={attr.label} className="flex items-center gap-2">
-                    <dt className="font-pixel text-muted-foreground">{attr.label}</dt>
-                    <dd className="text-parchment flex items-center gap-1.5">
-                      {attr.live && <span className="inline-block h-2 w-2 bg-xp rounded-[1px] blink" aria-hidden />}
-                      {attr.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="space-y-2.5 max-w-md mx-auto md:mx-0">
-                {bars.map((bar) => (
-                  <div key={bar.label} className="grid grid-cols-[2rem_1fr] items-start gap-3">
-                    <span className="font-pixel text-sm leading-[14px]" style={{ color: bar.color }}>
-                      {bar.label}
-                    </span>
-                    <div>
-                      <div
-                        className="stat-bar"
-                        style={{ "--bar-color": bar.color, "--fill": bar.fill, "--delay": bar.delay } as CSSProperties}
-                      >
-                        <span />
-                      </div>
-                      <p className="text-[11px] text-muted-foreground mt-1 text-left">{bar.note}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Tilt>
-
-        <Tilt max={2} className="rpg-panel p-6 sm:p-8">
-          <span className="rpg-tab">Muhammad</span>
+      <div className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+        <div className="min-w-0">
+          <p className="hero-role font-pixel tracking-[0.15em] uppercase">Computer Science Graduate</p>
+          <h1 className="hero-name my-5 font-pixel text-parchment">
+            Muhammad <span className="block text-gold">Choudhry</span>
+          </h1>
           <Typewriter
-            className="text-lg sm:text-xl leading-relaxed text-parchment/90"
-            text="I'm a computer science graduate in Belfast. I build web and mobile apps, work with data, and make games in Unity."
+            className="max-w-md text-lg leading-relaxed text-parchment/90 sm:text-2xl"
+            text="I build web and mobile apps, work with data, and make games in Unity."
           />
-        </Tilt>
 
-        <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
-          <a href="#about" className="pixel-btn">
-            <span className="blink">▶</span> Press Start
-          </a>
-          <a href="/muhammad-choudhry-cv.pdf" download className="pixel-btn pixel-btn-ghost whitespace-nowrap px-2 sm:px-5">
-            <FileDown className="h-5 w-5 shrink-0" aria-hidden />
-            Download CV
-          </a>
-          <a href="#contact" className="pixel-btn pixel-btn-ghost">
-            Contact
-          </a>
-          <div className="flex items-center justify-center gap-2 sm:ml-4 sm:gap-3">
+          <div className="mt-8 grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap">
+            <a href="#about" className="pixel-btn px-2 text-sm sm:px-5 sm:text-base">
+              <span aria-hidden>▶</span> Press Start
+            </a>
+            <a href="/muhammad-choudhry-cv.pdf" download className="pixel-btn pixel-btn-ghost whitespace-nowrap px-2 text-sm sm:px-5 sm:text-base">
+              <FileDown className="size-4 shrink-0 sm:size-5" aria-hidden />
+              Download CV
+            </a>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a href="#contact" className="hero-contact font-pixel text-lg">Contact</a>
             {socials.map(({ href, label, Icon, external }) => (
               <a
                 key={label}
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="slot !min-h-0 h-10 w-10 !p-0 text-parchment hover:text-gold sm:h-12 sm:w-12"
+                className="hero-social"
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-4 w-4" aria-hidden />
                 <span className="sr-only">{label}</span>
               </a>
             ))}
           </div>
         </div>
 
+        <Tilt max={2.5} className="rpg-panel character-card mx-auto w-full max-w-md">
+          <PanelCat className="right-6" facing={-1} />
+          <div className="flex items-center justify-between gap-3 px-4 py-3 font-pixel text-sm text-gold sm:px-6">
+            <span>Character Status</span>
+            <span className="text-muted-foreground">Belfast, UK</span>
+          </div>
+          <AdventurerPortrait className="block w-full border-y border-gold-dim" />
+          <div className="px-4 py-5 sm:px-6">
+            <dl className="grid gap-2 border-b border-gold-dim/35 pb-4 text-sm">
+              {attributes.map((attr) => (
+                <div key={attr.label} className="flex items-center justify-between gap-3">
+                  <dt className="font-pixel text-muted-foreground">{attr.label}</dt>
+                  <dd className="flex items-center gap-2 text-right text-parchment">
+                    {attr.live && <span className="inline-block size-2 shrink-0 bg-xp" aria-hidden />}
+                    {attr.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4 space-y-2.5">
+              {bars.map((bar) => (
+                <div key={bar.label} className="grid grid-cols-[1.5rem_1fr] items-center gap-3">
+                  <span className="font-pixel text-xs" style={{ color: bar.color }}>{bar.label}</span>
+                  <div
+                    role="meter"
+                    aria-label={bar.label}
+                    aria-valuenow={Number.parseInt(bar.fill, 10)}
+                    aria-valuetext={bar.note}
+                    className="stat-bar"
+                    style={{ "--bar-color": bar.color, "--fill": bar.fill, "--delay": bar.delay } as CSSProperties}
+                  >
+                    <span />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Tilt>
       </div>
     </section>
   )

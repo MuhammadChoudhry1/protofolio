@@ -101,12 +101,12 @@ export function ExperienceSection() {
   }
 
   return (
-    <section id="experience" data-theme="forest" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+    <section id="experience" data-theme="forest" className="relative overflow-hidden px-5 pt-24 pb-48 sm:px-8 lg:pt-28 lg:pb-56">
       <SceneBackdrop scene="forest" />
       <div className="container mx-auto relative z-20 max-w-6xl">
-        <SectionHeader eyebrow="Experience" title="Quest Log" subtitle="My professional journey" />
-
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 md:gap-10 items-start">
+        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+          <div className="grid gap-8">
+            <SectionHeader eyebrow="Experience" title="Quest Log" subtitle="My work at BT Group and Firstsource." align="left" />
           <Reveal>
             <Tilt max={3} className="rpg-panel p-4 sm:p-5 pt-7 sm:pt-8">
               <span className="rpg-tab">Quests</span>
@@ -144,14 +144,15 @@ export function ExperienceSection() {
               </div>
             </Tilt>
           </Reveal>
+          </div>
 
-          <div ref={panel} className="md:sticky md:top-28">
+          <div ref={panel} className="md:mt-8">
           <Reveal className="relative">
             <PopHero from="right" line="A new quest awaits!" className="right-2 top-10" />
             <Tilt
               max={4}
               data-cat-sides="top right"
-              className={`rpg-panel p-6 sm:p-8 ${active ? "rpg-panel-bright" : ""}`}
+              className={`rpg-panel journal-panel p-5 sm:p-8 ${active ? "rpg-panel-bright" : ""}`}
               role="tabpanel"
               id="quest-panel"
               aria-labelledby={`quest-tab-${selected}`}

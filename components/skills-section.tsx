@@ -58,21 +58,21 @@ export function SkillsSection() {
   }
 
   return (
-    <section id="skills" data-theme="snow" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+    <section id="skills" data-theme="snow" className="relative overflow-hidden px-5 pt-24 pb-48 sm:px-8 lg:pt-28 lg:pb-60">
       <SceneBackdrop scene="snow" />
       <PopHero from="ground" scarf line="Brr! Pick a skill!" className="right-[14%] bottom-[22px] md:bottom-[max(30px,2.6vw)]" />
-      <div className="container mx-auto relative z-20 max-w-4xl">
-        <SectionHeader eyebrow="Skills & Technologies" title="Inventory" subtitle="My technical toolkit" />
+      <div className="relative z-20 mx-auto max-w-6xl">
+        <SectionHeader eyebrow="Skills & Technologies" title="Inventory" subtitle="Open a bag to browse the tools I use." align="right" className="mb-14 md:mb-9" />
 
         <Reveal>
-          <Tilt max={2.5} className="rpg-panel p-5 sm:p-8 pt-8">
+          <Tilt max={2.5} className="rpg-panel inventory-board grid md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
             <span className="rpg-tab">Bag</span>
-            <PeekingCat className="right-8" delay={3200} />
+            <PeekingCat className="right-6 md:right-auto md:left-[13rem]" delay={3200} />
 
             <div
               role="tablist"
               aria-label="Skill bags"
-              className="relative z-[2] grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6"
+              className="relative z-[2] grid grid-cols-2 content-start gap-2 border-b border-gold-dim/40 bg-ink/25 p-3 pt-5 md:grid-cols-1 md:border-r md:border-b-0 md:p-4 md:pt-6"
               onKeyDown={onKeyDown}
             >
               {skillCategories.map(({ bag, Icon: BagIcon, color: bagColor, skills: bagSkills }, i) => (
@@ -88,19 +88,19 @@ export function SkillsSection() {
                   aria-controls="bag-panel"
                   tabIndex={i === selected ? 0 : -1}
                   onClick={() => setSelected(i)}
-                  className="menu-choice !justify-center !gap-2 !px-2 font-pixel text-sm"
+                  className="menu-choice !gap-2 !px-2 font-pixel text-sm"
                   style={i === selected ? ({ borderColor: bagColor, "--gold": bagColor } as CSSProperties) : undefined}
                 >
                   <BagIcon className="h-4 w-4 shrink-0" style={{ color: bagColor }} aria-hidden />
-                  <span className="leading-tight text-center" style={{ color: i === selected ? bagColor : undefined }}>
+                  <span className="leading-tight" style={{ color: i === selected ? bagColor : undefined }}>
                     {bag}
                   </span>
-                  <span className="text-xs text-muted-foreground">{bagSkills.length}</span>
+                  <span className="ml-auto text-xs text-muted-foreground">{bagSkills.length}</span>
                 </button>
               ))}
             </div>
 
-            <div role="tabpanel" id="bag-panel" aria-labelledby={`bag-tab-${selected}`} className="relative z-[2]">
+            <div role="tabpanel" id="bag-panel" aria-labelledby={`bag-tab-${selected}`} className="relative z-[2] min-w-0 p-4 sm:p-6 md:p-8">
               <div key={selected} className="swap-in">
                 <h3 className="font-pixel text-xl mb-5 flex items-center gap-2 text-parchment">
                   <Icon className="h-5 w-5" style={{ color }} aria-hidden />

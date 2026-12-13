@@ -3,7 +3,7 @@ import type { ReactElement } from "react"
 export type Scene = "title" | "meadow" | "forest" | "desert" | "snow" | "town"
 
 const SKIES: Record<Scene, string> = {
-  title: "#1c2234",
+  title: "#172430",
   meadow: "#24383a",
   forest: "#202f2c",
   desert: "#372b38",
@@ -14,7 +14,6 @@ const SKIES: Record<Scene, string> = {
 type PinePalette = { shade: string; needles: string; snow?: string }
 
 const pines = {
-  night: { shade: "#181e2b", needles: "#283643" },
   distant: { shade: "#243c36", needles: "#355047" },
   forest: { shade: "#172821", needles: "#294537" },
   frost: { shade: "#253748", needles: "#3a5668", snow: "#a9beca" },
@@ -33,20 +32,22 @@ function Pine({ x, y, size = 1, palette }: { x: number; y: number; size?: number
 function Title() {
   return (
     <>
-      <path fill="#272d43" d="M0 23h22v-5h19v-4h9v4h18v6h20v4h15v5h17v-6h15v-6h14v-5h18v5h12v5h17v6h20v-7h22v-6h16v-5h12v5h14v6h23v5h17v62H0z" />
-      <path fill="#303b50" d="M0 50h9v-6h18v-5h19v-5h10v3h19v6h18v6h30v-7h19v-6h13v-6h21v4h14v6h19v8h23v-5h17v-6h20v-5h16v5h11v4h14v6h10v45H0z" />
-      <path fill="#24323f" d="M0 68h19v-4h23v-4h24v3h26v5h25v4h33v-4h26v-4h25v3h27v-4h35v-5h24v4h19v4h14v26H0z" />
-      <Pine x={15} y={39} palette={pines.night} size={1.25} />
-      <Pine x={38} y={50} palette={pines.night} size={0.75} />
-      <Pine x={61} y={55} palette={pines.night} size={0.5} />
-      <Pine x={264} y={47} palette={pines.night} />
-      <Pine x={287} y={42} palette={pines.night} size={1.25} />
-      <Pine x={308} y={50} palette={pines.night} />
-      <path fill="#181e2b" d="M0 80h29v-3h45v3h40v4h66v-3h41v-4h48v3h51v12H0z" />
-      <path fill="#354453" d="M43 81h10v1H43zm43 3h11v1H86zm111 1h17v1h-17zm40-5h12v1h-12zm44 6h13v1h-13z" />
-      <path fill="#776350" d="M252 78h17v2h-17zm3-2h11v2h-11z" />
-      <path fill="#c97851" d="M256 75v-5h3v-5h2v4h3v6z" />
-      <path fill="#f0c788" d="M259 74v-3h2v-3h1v6zm-4-11h1v1h-1zm9-3h1v1h-1z" />
+      <path fill="#263d4c" d="M0 35h19v-4h18v4h12v4h22v-5h24v-4h21v4h11v4h29v4h20v-4h21v-5h20v4h22v-6h27v-5h18v6h25v4h11v56H0z" />
+      <path fill="#36535a" d="M0 48h28v-4h22v-5h13v3h11v5h21v4h29v-4h25v-5h19v4h12v3h25v-5h18v-3h22v4h23v4h27v-6h25v49H0z" />
+      <path fill="#4b655f" d="M0 55h320v5H0zm0 13h320v4H0z" />
+      <path fill="#3d5958" d="M0 72h320v20H0z" />
+      <path fill="#768879" d="M14 60h27v1H14zm58 5h24v1H72zm41-6h16v1h-16zm26 12h33v1h-33zm36-5h26v1h-26zm72-8h24v1h-24zm25 17h29v1h-29zM30 76h35v1H30zm52 8h24v1H82z" />
+      <path fill="#1d313b" d="M0 61h16v-3h21v3h14v4h-7v3h-9v4h-9v5H14v6H0zm320 10h-18v-4h-21v3h-16v4h-11v4h-14v4h-24v4h-25v6h129z" />
+      <path fill="#182833" d="M0 81h19v-4h14v-4h8v-3h14v5h-6v4H38v5h-9v8H0zm320-1h-22v-3h-24v4h-19v4h-17v4h-23v3h105z" />
+      <path fill="#9b7355" d="M30 55h51v3H30zm7 3h2v9h-2zm29 0h2v7h-2zm11 0h2v5h-2z" />
+      <path fill="#d5aa73" d="M31 53h49v2H31zm11-4h2v4h-2zm30 0h2v4h-2z" />
+      <g transform="translate(20 4)">
+        <path fill="#26343b" d="M270 63h30v8h-30zm7-33h15v34h-15zm-2-4h19v5h-19zm3-5h13v5h-13zm3-3h7v3h-7z" />
+        <path fill="#a48872" d="M279 34h10v29h-12v-9h2z" />
+        <path fill="#d7ba8a" d="M280 35h6v6h-6zm0 15h6v7h-6zm-1-26h11v5h-11z" />
+        <path fill="#f1ce85" d="M280 24h4v4h-4zm6 0h3v4h-3zm-26 3h15v1h-15zm-20 2h15v1h-15z" />
+      </g>
+      <path fill="#a19577" d="M111 73h23v2h-23zm6-7h8v7h-8zm7-3h1v4h-1zm63 16h19v1h-19zm-19 3h13v1h-13z" />
     </>
   )
 }

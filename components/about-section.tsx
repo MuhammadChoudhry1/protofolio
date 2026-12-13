@@ -13,7 +13,6 @@ const education = [
     qualification: "BSc (Hons) Computer Science",
     period: "Aug 2022 – Jun 2025",
     Icon: GraduationCap,
-    color: "var(--mp)",
   },
   {
     tab: "College",
@@ -21,42 +20,19 @@ const education = [
     qualification: "OCR Level 3 Application Data Practitioner",
     period: "Aug 2020 – Jun 2022",
     Icon: BookOpen,
-    color: "var(--epic)",
   },
 ]
 
 export function AboutSection() {
   return (
-    <section id="about" data-theme="meadow" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+    <section id="about" data-theme="meadow" className="relative overflow-hidden px-5 pt-24 pb-48 sm:px-8 lg:pt-28 lg:pb-64">
       <SceneBackdrop scene="meadow" />
       <PopHero from="ground" line="Hi! Welcome to my world!" className="left-[12%] bottom-[50px] md:bottom-[max(66px,6vw)]" />
-      <div className="container mx-auto relative z-20 max-w-6xl">
-        <SectionHeader eyebrow="About Me" title="Character Status" subtitle="My education and what I build" />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {education.map(({ tab, institution, qualification, period, Icon, color }) => (
-            <Reveal key={institution}>
-              <Tilt max={7} className="rpg-panel p-8 h-full group">
-                <span className="rpg-tab">{tab}</span>
-                <div
-                  className="w-14 h-14 rounded-[4px] border-2 flex items-center justify-center mb-4 bg-[#0b0e24] shadow-[inset_0_-4px_0_rgb(0_0_0/0.45)] group-hover:-translate-y-0.5 transition-transform"
-                  style={{ borderColor: color }}
-                >
-                  <Icon className="h-7 w-7" style={{ color }} aria-hidden />
-                </div>
-                <h3 className="font-pixel text-2xl mb-3 text-parchment">{institution}</h3>
-                <p className="text-muted-foreground leading-relaxed">{qualification}</p>
-                <p className="mt-2 font-mono text-sm text-gold/90">{period}</p>
-              </Tilt>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal>
-          <Tilt max={1.5} className="rpg-panel p-8 sm:p-10">
-            <span className="rpg-tab">Backstory</span>
-            <PeekingCat className="right-10" />
-            <div className="space-y-6 text-lg leading-relaxed text-muted-foreground max-w-4xl">
+      <div className="relative z-20 mx-auto grid max-w-6xl items-start gap-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
+        <div>
+          <SectionHeader eyebrow="About Me" title="Character Status" subtitle="My education and what I build" align="left" />
+          <Reveal className="mt-7 border-l-2 border-gold-dim pl-5 sm:mt-9">
+            <div className="space-y-4 text-lg leading-relaxed text-parchment/90">
               <p>
                 For my final-year project, I built a personal finance app that tracks expenses and estimates future savings.
                 I also built a corporate website for Abafoteq and a 3D zombie survival game in Unity.
@@ -66,8 +42,29 @@ export function AboutSection() {
                 explain the next steps to customers, and work with technical teams to get issues resolved.
               </p>
             </div>
-          </Tilt>
-        </Reveal>
+          </Reveal>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:gap-7 lg:pt-12">
+          {education.map(({ tab, institution, qualification, period, Icon }, index) => (
+            <Reveal key={institution} className={`field-card ${index === 0 ? "lg:mr-12" : "lg:ml-12"}`}>
+              <Tilt max={2.5} as="article" className="rpg-panel h-full p-5 sm:p-6">
+                {index === 0 && <PeekingCat className="right-6" delay={1200} />}
+                <div className="relative z-[2] grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4">
+                  <div className="grid size-10 place-items-center border border-gold-dim text-gold">
+                    <Icon className="size-5" aria-hidden />
+                  </div>
+                  <div>
+                    <p className="font-pixel text-sm uppercase tracking-wider text-gold">{tab}</p>
+                    <h3 className="mt-1 font-pixel text-xl leading-tight text-parchment sm:text-2xl">{institution}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{qualification}</p>
+                    <p className="mt-2 font-mono text-xs text-gold">{period}</p>
+                  </div>
+                </div>
+              </Tilt>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )
