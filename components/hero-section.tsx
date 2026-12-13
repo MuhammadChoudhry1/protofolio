@@ -2,6 +2,8 @@ import type { CSSProperties } from "react"
 import { FileDown, Github, Linkedin, Mail } from "lucide-react"
 import { Typewriter } from "@/components/rpg/typewriter"
 import { PanelCat } from "@/components/rpg/panel-cat"
+import { SceneBackdrop } from "@/components/rpg/scenes"
+import { AdventurerPortrait } from "@/components/rpg/sprites"
 import { Tilt } from "@/components/rpg/tilt"
 import { portfolioContact } from "@/lib/portfolio-contact"
 
@@ -25,26 +27,25 @@ const socials = [
 
 export function HeroSection() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-16">
+    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+      <SceneBackdrop scene="title" />
       <div className="container mx-auto relative z-20 max-w-5xl space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <p className="font-pixel text-center text-sm tracking-[0.35em] text-gold/80 uppercase">— Player 1 —</p>
-
         <Tilt max={2.5} className="rpg-panel rpg-panel-bright p-6 sm:p-10">
           <span className="rpg-tab">Character</span>
           <PanelCat className="right-8 sm:right-12" facing={-1} />
 
           <div className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
             <div className="mx-auto flex flex-col items-center gap-3">
-              <div className="relative h-40 w-40 sm:h-44 sm:w-44 rounded-[6px] border-[3px] border-gold bg-[radial-gradient(circle_at_50%_40%,#2a3170,#0b0e24_70%)] shadow-[inset_0_0_0_3px_#000,6px_6px_0_#000] flex items-center justify-center">
-                <img src="/logo.png" alt="" className="h-32 w-32 object-contain [image-rendering:auto]" />
-                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 font-pixel text-xs bg-gold text-ink px-2 py-0.5 border-2 border-black rounded-[3px] whitespace-nowrap">
+              <div className="portrait-frame relative h-36 w-36 sm:h-44 sm:w-44 p-2">
+                <AdventurerPortrait className="block h-full w-full" />
+                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 font-pixel text-xs bg-gold text-ink px-2 py-0.5 border-2 border-ink whitespace-nowrap">
                   Lv. Graduate
                 </span>
               </div>
             </div>
 
             <div className="space-y-5 text-center md:text-left">
-              <h1 className="font-pixel text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-parchment [text-shadow:5px_5px_0_#000]">
+              <h1 className="font-pixel text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-parchment [text-shadow:3px_4px_0_var(--ink)]">
                 Muhammad <span className="text-gold">Choudhry</span>
               </h1>
               <p className="text-xl sm:text-2xl text-parchment/90">
@@ -93,24 +94,24 @@ export function HeroSection() {
           />
         </Tilt>
 
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4 pt-2">
+        <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
           <a href="#about" className="pixel-btn">
             <span className="blink">▶</span> Press Start
+          </a>
+          <a href="/muhammad-choudhry-cv.pdf" download className="pixel-btn pixel-btn-ghost whitespace-nowrap px-2 sm:px-5">
+            <FileDown className="h-5 w-5 shrink-0" aria-hidden />
+            Download CV
           </a>
           <a href="#contact" className="pixel-btn pixel-btn-ghost">
             Contact
           </a>
-          <a href="/muhammad-choudhry-cv.pdf" download className="pixel-btn pixel-btn-ghost">
-            <FileDown className="h-5 w-5" aria-hidden />
-            Download CV
-          </a>
-          <div className="flex items-center gap-3 sm:ml-4">
+          <div className="flex items-center justify-center gap-2 sm:ml-4 sm:gap-3">
             {socials.map(({ href, label, Icon, external }) => (
               <a
                 key={label}
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="slot !min-h-0 h-12 w-12 !p-0 text-parchment hover:text-gold"
+                className="slot !min-h-0 h-10 w-10 !p-0 text-parchment hover:text-gold sm:h-12 sm:w-12"
               >
                 <Icon className="h-5 w-5" />
                 <span className="sr-only">{label}</span>

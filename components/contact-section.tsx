@@ -26,8 +26,8 @@ export function ContactSection() {
             <PopHero from="left" line="Let's team up!" className="left-2 top-20" />
 
             <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-              <div className="shrink-0 h-20 w-20 rounded-[4px] border-[3px] border-gold bg-[radial-gradient(circle_at_50%_40%,#2a3170,#0b0e24_70%)] shadow-[inset_0_0_0_2px_#000,4px_4px_0_#000] flex items-center justify-center">
-                <img src="/logo.png" alt="" className="h-14 w-14 object-contain" />
+              <div className="portrait-frame shrink-0 h-20 w-20 flex items-center justify-center">
+                <img src="/mark.svg" alt="" width={56} height={56} />
               </div>
               <p className="text-lg text-parchment/90 leading-relaxed text-center sm:text-left">
                 {

@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
-import { AlertTriangle, ExternalLink, Gamepad2, Github, Trophy } from "lucide-react"
+import { AlertTriangle, ExternalLink, Github, Trophy } from "lucide-react"
 import { SceneBackdrop } from "@/components/rpg/scenes"
 import { PopHero } from "@/components/rpg/pop-hero"
 import { SectionHeader } from "@/components/rpg/section-header"
@@ -40,7 +40,7 @@ const projects = [
     description:
       "A 3D zombie survival game with NavMesh-driven enemies, waves, a HUD and saved progress. I built a C# map generator for the Unity Editor and used Python in Blender to create low-poly assets for the game.",
     technologies: ["Unity 6", "C#", "Blender", "Python"],
-    image: null,
+    image: "/dead-city-cover.svg",
   },
   {
     title: "Professional Portfolio Website",
@@ -132,19 +132,13 @@ export function ProjectsSection() {
                       </span>
                       {index === 1 && onStage && <PeekingCat className="right-8" delay={1200} />}
                       <div inert={!onStage} className="relative z-[2] flex flex-1 flex-col">
-                        <div className="m-4 mb-0 mt-6 overflow-hidden rounded-[4px] border-[3px] border-black shadow-[0_0_0_2px_var(--gold-dim)] bg-[#0b0e24]">
-                          {project.image ? (
-                            <img
-                              src={project.image}
-                              alt={project.title}
-                              draggable={false}
-                              className="w-full h-52 sm:h-64 object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <div aria-hidden className="grid h-52 place-items-center bg-[radial-gradient(ellipse_at_center,#30264b,#0b0e24_75%)] sm:h-64">
-                              <Gamepad2 className="h-20 w-20 text-gold/80" strokeWidth={1.5} />
-                            </div>
-                          )}
+                        <div className="portrait-frame m-4 mb-0 mt-6 overflow-hidden">
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            draggable={false}
+                            className="w-full h-52 sm:h-64 object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          />
                         </div>
                         <div className="p-5 sm:p-7 flex flex-col flex-1">
                           <h3 className="font-pixel text-2xl sm:text-3xl mb-3 text-parchment">{project.title}</h3>

@@ -5,17 +5,16 @@
 
 :root {
   /* RPG palette */
-  --ink: #0a0c1b;
-  --panel-top: #1b2048;
-  --panel-bottom: #10132e;
-  --slot-bg: #0b0e24;
-  --gold: #f0c35a;
-  --gold-dim: #a3843f;
-  --parchment: #efe7d3;
-  --hp: #e5534b;
-  --mp: #4ea8ff;
-  --xp: #6fd38a;
-  --epic: #b48cff;
+  --ink: #141720;
+  --panel-top: #222838;
+  --slot-bg: #1a1f2c;
+  --gold: #e5ba7a;
+  --gold-dim: #927655;
+  --parchment: #f2e6cb;
+  --hp: #cc766f;
+  --mp: #88a9c5;
+  --xp: #a2b77c;
+  --epic: #b5a0c9;
 
   --background: var(--ink);
   --foreground: var(--parchment);
@@ -28,13 +27,13 @@
   --secondary: var(--mp);
   --secondary-foreground: var(--ink);
   --muted: #161a3a;
-  --muted-foreground: #a3abd1;
+  --muted-foreground: #c0baa9;
   --accent: var(--epic);
   --accent-foreground: var(--ink);
   --destructive: var(--hp);
   --destructive-foreground: var(--parchment);
-  --border: #2c3366;
-  --input: #2c3366;
+  --border: #464a59;
+  --input: #464a59;
   --ring: var(--gold);
   --chart-1: var(--gold);
   --chart-2: var(--mp);
@@ -53,8 +52,8 @@
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
   --font-pixel: var(--font-pixelify), ui-monospace, monospace;
   --color-ink: var(--ink);
   --color-gold: var(--gold);
@@ -112,14 +111,10 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* night sky of tiny pixel stars */
-    background-image:
-      radial-gradient(1.5px 1.5px at 24px 36px, rgb(255 255 255 / 0.55) 50%, transparent 51%),
-      radial-gradient(1px 1px at 140px 90px, rgb(255 255 255 / 0.4) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 210px 170px, rgb(240 195 90 / 0.5) 50%, transparent 51%),
-      radial-gradient(1px 1px at 70px 220px, rgb(255 255 255 / 0.35) 50%, transparent 51%),
-      radial-gradient(1px 1px at 260px 40px, rgb(78 168 255 / 0.45) 50%, transparent 51%);
-    background-size: 300px 260px;
+  }
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
   }
   ::selection {
     background: var(--gold);
@@ -128,19 +123,42 @@
 }
 
 @layer components {
-  /* Menu window: gold frame, inner dark line, hard pixel drop shadow */
+  /* Menu windows use the same two-pixel trim and inset corner pieces. */
   .rpg-panel {
     position: relative;
-    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
-    border: 3px solid var(--gold-dim);
-    border-radius: 6px;
+    background: var(--panel-top);
+    border: 2px solid var(--gold-dim);
     box-shadow:
       inset 0 0 0 2px var(--ink),
-      inset 0 0 0 3px rgb(240 195 90 / 0.22),
-      6px 6px 0 0 rgb(0 0 0 / 0.55);
+      inset 0 0 0 3px color-mix(in oklab, var(--gold-dim) 45%, var(--panel-top)),
+      0 0 0 2px var(--ink),
+      5px 6px 0 2px rgb(12 13 20 / 0.65);
+  }
+  .rpg-panel::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--gold) 0 0) left top / 8px 2px,
+      linear-gradient(var(--gold) 0 0) left top / 2px 8px,
+      linear-gradient(var(--gold) 0 0) right top / 8px 2px,
+      linear-gradient(var(--gold) 0 0) right top / 2px 8px,
+      linear-gradient(var(--gold) 0 0) left bottom / 8px 2px,
+      linear-gradient(var(--gold) 0 0) left bottom / 2px 8px,
+      linear-gradient(var(--gold) 0 0) right bottom / 8px 2px,
+      linear-gradient(var(--gold) 0 0) right bottom / 2px 8px;
+    background-repeat: no-repeat;
+    opacity: 0.7;
   }
   .rpg-panel-bright {
     border-color: var(--gold);
+  }
+
+  .portrait-frame {
+    border: 2px solid var(--gold-dim);
+    background-color: var(--slot-bg);
+    box-shadow: inset 0 0 0 4px var(--ink), 4px 4px 0 var(--ink);
   }
 
   /* Boxes that lean toward the mouse (driven by <Tilt>) */
@@ -164,11 +182,10 @@
     opacity: 0;
     transition: opacity 0.3s;
     background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in oklab, var(--gold) 20%, transparent),
-      transparent 65%
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--gold) 8%, transparent),
+      transparent 78%
     );
-    mix-blend-mode: screen;
   }
   .tilt[data-tilting] .tilt-glow {
     opacity: 1;
@@ -200,8 +217,8 @@
   .stage-slide[data-offset="-1"],
   .stage-slide[data-offset="1"] {
     z-index: 2;
-    opacity: 0.45;
-    filter: brightness(0.6) saturate(0.7);
+    opacity: 0.55;
+    filter: brightness(0.72) saturate(0.85);
   }
   .stage-slide[data-offset="-1"] {
     transform: translateX(-90%) scale(0.85);
@@ -222,10 +239,10 @@
   }
   @media (min-width: 768px) {
     .stage-slide[data-offset="-1"] {
-      transform: translateX(-62%) scale(0.74) rotateY(-28deg);
+      transform: translateX(-62%) scale(0.74) rotateY(-15deg);
     }
     .stage-slide[data-offset="1"] {
-      transform: translateX(62%) scale(0.74) rotateY(28deg);
+      transform: translateX(62%) scale(0.74) rotateY(15deg);
     }
   }
 
@@ -244,7 +261,6 @@
     text-align: left;
     padding: 0.7rem 0.85rem;
     border: 2px solid transparent;
-    border-radius: 4px;
     transition:
       background-color 0.15s,
       border-color 0.15s,
@@ -268,7 +284,6 @@
   .slot-empty {
     min-height: 3.5rem;
     border: 2px dashed rgb(255 255 255 / 0.08);
-    border-radius: 4px;
     background: rgb(0 0 0 / 0.18);
   }
 
@@ -278,9 +293,8 @@
     top: -0.95rem;
     left: 1.25rem;
     padding: 0.1rem 0.6rem;
-    background: var(--ink);
-    border: 2px solid var(--gold);
-    border-radius: 3px;
+    background: var(--slot-bg);
+    border: 2px solid var(--gold-dim);
     color: var(--gold);
     font-family: var(--font-pixel);
     font-size: 0.8rem;
@@ -295,12 +309,14 @@
     padding-left: 1.1em;
   }
   .menu-item::before {
-    content: "▶";
+    content: "";
     position: absolute;
     left: 0;
     top: 50%;
-    font-size: 0.7em;
-    color: var(--gold);
+    width: 7px;
+    height: 9px;
+    background: var(--gold);
+    clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 3px, 7px 3px, 7px 6px, 4px 6px, 4px 7px, 2px 7px, 2px 9px, 0 9px);
     opacity: 0;
     transform: translate(-4px, -50%);
     transition:
@@ -321,46 +337,45 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.7rem 1.3rem;
+    padding: 0.7rem 1.15rem;
     font-family: var(--font-pixel);
     font-size: 1rem;
     letter-spacing: 0.04em;
     color: var(--ink);
     background: var(--gold);
-    border: 3px solid #000;
-    border-radius: 3px;
+    border: 2px solid var(--ink);
     box-shadow:
-      inset -3px -3px 0 rgb(0 0 0 / 0.25),
-      inset 3px 3px 0 rgb(255 255 255 / 0.35),
-      4px 4px 0 #000;
+      inset 0 -3px 0 rgb(0 0 0 / 0.24),
+      inset 0 2px 0 rgb(255 255 255 / 0.3),
+      3px 3px 0 var(--ink);
     transition:
       transform 0.08s,
       box-shadow 0.08s,
       filter 0.15s;
   }
   .pixel-btn:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.06);
     transform: translate(-1px, -1px);
     box-shadow:
-      inset -3px -3px 0 rgb(0 0 0 / 0.25),
-      inset 3px 3px 0 rgb(255 255 255 / 0.35),
-      5px 5px 0 #000;
+      inset 0 -3px 0 rgb(0 0 0 / 0.24),
+      inset 0 2px 0 rgb(255 255 255 / 0.3),
+      4px 4px 0 var(--ink);
   }
   .pixel-btn:active {
     transform: translate(3px, 3px);
     box-shadow:
-      inset -3px -3px 0 rgb(0 0 0 / 0.25),
-      inset 3px 3px 0 rgb(255 255 255 / 0.35),
-      1px 1px 0 #000;
+      inset 0 -3px 0 rgb(0 0 0 / 0.24),
+      inset 0 2px 0 rgb(255 255 255 / 0.3),
+      1px 1px 0 var(--ink);
   }
   .pixel-btn-ghost {
     color: var(--parchment);
-    background: var(--panel-top);
+    background: var(--slot-bg);
     border-color: var(--gold-dim);
     box-shadow:
-      inset -3px -3px 0 rgb(0 0 0 / 0.3),
-      inset 3px 3px 0 rgb(255 255 255 / 0.08),
-      4px 4px 0 #000;
+      inset 0 -3px 0 rgb(0 0 0 / 0.3),
+      inset 0 2px 0 rgb(255 255 255 / 0.08),
+      3px 3px 0 var(--ink);
   }
   .pixel-btn-ghost:hover {
     color: var(--gold);
@@ -380,7 +395,6 @@
     font-weight: 500;
     background: var(--slot-bg);
     border: 2px solid color-mix(in oklab, var(--slot-color) 55%, transparent);
-    border-radius: 4px;
     box-shadow:
       inset 0 0 0 1px #000,
       inset 0 -4px 0 rgb(0 0 0 / 0.45);
@@ -395,16 +409,15 @@
     box-shadow:
       inset 0 0 0 1px #000,
       inset 0 -4px 0 rgb(0 0 0 / 0.45),
-      0 0 14px color-mix(in oklab, var(--slot-color) 45%, transparent);
+      0 2px 0 var(--ink);
   }
 
   /* Stat bar */
   .stat-bar {
-    height: 14px;
-    background: #05060f;
-    border: 2px solid #000;
-    border-radius: 2px;
-    box-shadow: 0 0 0 2px var(--gold-dim);
+    height: 12px;
+    background: var(--slot-bg);
+    border: 2px solid var(--ink);
+    outline: 1px solid var(--gold-dim);
     overflow: hidden;
   }
   .stat-bar > span {
@@ -413,10 +426,10 @@
     width: var(--fill, 100%);
     background: repeating-linear-gradient(
       90deg,
-      var(--bar-color) 0 8px,
-      color-mix(in oklab, var(--bar-color) 75%, white) 8px 10px
+      var(--bar-color) 0 10px,
+      color-mix(in oklab, var(--bar-color) 60%, var(--ink)) 10px 12px
     );
-    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.25);
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.25);
     animation: bar-fill 1.6s steps(24) both;
     animation-delay: var(--delay, 0.2s);
   }
@@ -429,7 +442,6 @@
     font-size: 0.75rem;
     background: var(--slot-bg);
     border: 1px solid var(--border);
-    border-radius: 3px;
     color: var(--muted-foreground);
   }
 
@@ -469,7 +481,6 @@
     color: var(--ink);
     background: var(--parchment);
     border: 2px solid #000;
-    border-radius: 3px;
     box-shadow: 2px 2px 0 #000;
     animation: pop-in 0.2s steps(3) both;
   }
@@ -493,31 +504,70 @@
     animation: zzz 2.4s linear infinite both;
   }
 
-  /* Scene animations */
-  .cloud {
-    animation: cloud-drift 80s linear infinite;
+  .scene-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .scene-landscape {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(220px, 28.75vw, 580px);
+  }
+  .scene-moon,
+  .scene-sun,
+  .scene-cloud {
+    position: absolute;
+    right: 9%;
+    top: 13%;
+    width: clamp(42px, 5vw, 82px);
+  }
+  .scene-moon-title {
+    right: 7%;
+    top: 16%;
+  }
+  .scene-sun {
+    right: 12%;
+    top: 18%;
+    width: clamp(56px, 8vw, 126px);
+  }
+  .scene-cloud {
+    right: auto;
+    left: 8%;
+    top: 16%;
+    width: clamp(92px, 17vw, 260px);
   }
   .firefly {
     position: absolute;
-    width: 4px;
-    height: 4px;
-    background: #e9ff8a;
-    box-shadow: 0 0 8px 3px rgb(220 255 120 / 0.55);
-    animation: firefly 4s ease-in-out infinite;
+    width: 3px;
+    height: 3px;
+    background: #c7cb89;
+    animation: firefly 5s steps(5) infinite;
   }
   .snowflake {
     position: absolute;
     top: -12px;
-    background: #f2f8ff;
-    opacity: 0.85;
+    width: 3px;
+    height: 3px;
+    background: #c1d3db;
+    opacity: 0.6;
     animation: snowfall 12s linear infinite;
   }
   .star {
     position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #fff6dc;
-    animation: twinkle 3s steps(2) infinite;
+    width: 2px;
+    height: 2px;
+    background: #d4ccb4;
+    opacity: 0.68;
+    animation: twinkle 4s steps(2) infinite;
+  }
+  .star-spark {
+    width: 8px;
+    height: 8px;
+    clip-path: polygon(3px 0, 5px 0, 5px 3px, 8px 3px, 8px 5px, 5px 5px, 5px 8px, 3px 8px, 3px 5px, 0 5px, 0 3px, 3px 3px);
   }
   .cat-hop {
     animation: cat-hop 0.55s ease-out;
@@ -526,53 +576,39 @@
 
 /* Each section has its own colour theme; panels, tabs, chips and accents pick it up */
 [data-theme="meadow"] {
-  --gold: #a6e77f;
-  --gold-dim: #5c9a4e;
-  --panel-top: #18382d;
-  --panel-bottom: #10251e;
-  --slot-bg: #0b1a14;
-  --border: #2f5c45;
+  --gold: #becd94;
+  --gold-dim: #80976c;
+  --panel-top: #2b3c34;
+  --slot-bg: #202f2b;
+  --border: #52654f;
 }
 [data-theme="forest"] {
-  --gold: #d4f06a;
-  --gold-dim: #7d9a3a;
-  --panel-top: #14301f;
-  --panel-bottom: #0b1d13;
-  --slot-bg: #08150e;
-  --border: #2b4d33;
+  --gold: #d1c68c;
+  --gold-dim: #928658;
+  --panel-top: #283930;
+  --slot-bg: #202d28;
+  --border: #52614b;
 }
 [data-theme="desert"] {
-  --gold: #ffc15a;
-  --gold-dim: #b0703a;
-  --panel-top: #3a1d22;
-  --panel-bottom: #231016;
-  --slot-bg: #1b0b10;
-  --border: #5e2c30;
+  --gold: #e8ba85;
+  --gold-dim: #a87d5f;
+  --panel-top: #3c2d31;
+  --slot-bg: #30252d;
+  --border: #674c4c;
 }
 [data-theme="snow"] {
-  --gold: #9fe0ff;
-  --gold-dim: #4f88b0;
-  --panel-top: #15304d;
-  --panel-bottom: #0c1d33;
-  --slot-bg: #081627;
-  --border: #2d4f73;
+  --gold: #b8d3e4;
+  --gold-dim: #7895aa;
+  --panel-top: #2e3e50;
+  --slot-bg: #243345;
+  --border: #536c80;
 }
 [data-theme="town"] {
-  --gold: #ffcf6b;
-  --gold-dim: #a8803f;
-  --panel-top: #221a44;
-  --panel-bottom: #130e2a;
-  --slot-bg: #0d0920;
-  --border: #3a2e66;
-}
-
-@keyframes cloud-drift {
-  from {
-    transform: translateX(-30vw);
-  }
-  to {
-    transform: translateX(110vw);
-  }
+  --gold: #dfb383;
+  --gold-dim: #a27a61;
+  --panel-top: #32303e;
+  --slot-bg: #252533;
+  --border: #5e5362;
 }
 
 @keyframes firefly {

@@ -45,15 +45,15 @@ export function Navigation() {
   }, [])
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pb-2 transition-colors duration-300 ${isScrolled ? "bg-gradient-to-b from-ink via-ink/90 to-transparent" : ""}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pb-2 transition-colors duration-300 ${isScrolled ? "bg-ink/90" : ""}`}>
       <div
         className={`container mx-auto px-4 sm:px-6 transition-all duration-300 ${
-          isScrolled ? "rpg-panel" : "border-[3px] border-transparent"
+          isScrolled ? "rpg-panel" : "border-2 border-transparent"
         }`}
       >
         <div className="flex items-center justify-between h-14">
-          <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <img src="/logo.png" alt="Logo" className="h-9 w-auto" />
+          <a href="#" aria-label="Home" className="flex items-center hover:opacity-80 transition-opacity">
+            <img src="/mark.svg" alt="" width={36} height={36} />
           </a>
 
           <div className="hidden md:flex items-center gap-7">

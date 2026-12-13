@@ -13,12 +13,12 @@ export function SectionHeader({
   const line = align === "left" ? "md:justify-start" : align === "right" ? "md:justify-end" : ""
   return (
     <div className={`text-center mb-14 ${text}`}>
-      <p className="font-pixel text-sm sm:text-base uppercase tracking-[0.25em] text-gold/80">{eyebrow}</p>
-      <h2 className="font-pixel text-4xl sm:text-5xl text-parchment mt-2 [text-shadow:4px_4px_0_#000]">{title}</h2>
+      <p className="font-pixel text-sm sm:text-base uppercase tracking-[0.19em] text-gold">{eyebrow}</p>
+      <h2 className="font-pixel text-4xl sm:text-5xl text-parchment mt-2 [text-shadow:3px_3px_0_var(--ink)]">{title}</h2>
       <div aria-hidden className={`flex items-center justify-center gap-2 mt-4 text-gold ${line}`}>
-        <span className="h-[3px] w-12 bg-gold-dim" />
-        <span className="text-xs">◆</span>
-        <span className="h-[3px] w-12 bg-gold-dim" />
+        <span className="h-[2px] w-9 bg-gold-dim" />
+        <span className="h-2 w-2 border-2 border-gold" />
+        <span className="h-[2px] w-9 bg-gold-dim" />
       </div>
       <p className="text-lg text-muted-foreground mt-4">{subtitle}</p>
     </div>

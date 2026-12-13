@@ -4,12 +4,12 @@ import type { ReactElement } from "react"
 // k outline · o fur · s stripe · w white · g eye · p nose
 
 const PALETTE: Record<string, string> = {
-  k: "#3a1a10",
-  o: "#f2a65a",
-  s: "#c8742f",
-  w: "#fff1dc",
-  g: "#7ff0a0",
-  p: "#ff8fa3",
+  k: "#2a2027",
+  o: "#dca269",
+  s: "#9b604b",
+  w: "#efddbd",
+  g: "#b7c38c",
+  p: "#cd8481",
   // adventurer: outfit follows the section theme
   h: "var(--gold-dim)",
   H: "var(--gold)",
@@ -20,10 +20,10 @@ const PALETTE: Record<string, string> = {
   c: "#f08a7a",
   r: "#3b2416",
   b: "#5a3a22",
-  B: "#ffd36e",
+  B: "#e5ba7a",
   P: "#2c3a5e",
   S: "#2a1a12",
-  R: "#e5534b",
+  R: "#bd736b",
 }
 
 const BODY = [
@@ -144,11 +144,35 @@ export function PixelSprite({ rows, className = "" }: { rows: string[]; classNam
       viewBox={`0 0 ${width} ${rows.length}`}
       className={className}
       shapeRendering="crispEdges"
-      style={{ filter: "drop-shadow(0 0 1px rgb(255 241 220 / 0.8)) drop-shadow(2px 2px 0 rgb(0 0 0 / 0.55))" }}
+      style={{ filter: "drop-shadow(2px 2px 0 rgb(15 15 22 / 0.65))" }}
       aria-hidden
       focusable="false"
     >
       {rects}
+    </svg>
+  )
+}
+
+export function AdventurerPortrait({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+      <path fill="#2e3b4d" d="M0 0h40v40H0z" />
+      <path fill="#394858" d="M0 25h6v-3h5v4h7v3h8v-3h7v-4h7v18H0z" />
+      <path fill="#87908b" d="M6 9h2v2H6zm25-4h2v2h-2zm5 11h1v2h-1zM3 19h2v1H3z" />
+      <path fill="#181b27" d="M15 4h10v2h4v3h2v7h4v4h-4v6h-3v4h-3v2h5v2h4v2h2v4H4v-4h3v-2h4v-2h4v-2h-3v-4h-3v-6H5v-4h4v-4h2V8h4z" />
+      <path fill="#9f704d" d="M15 6h10v2h3v3h2v6h-4v-4H13v2h-2v-3h2V9h2z" />
+      <path fill="#d7ab72" d="M17 6h7v2h-5v2h-4v3h-3v-2h2V8h3zM7 17h26v2H7z" />
+      <path fill="#805942" d="M12 14h17v3H12z" />
+      <path fill="#c08660" d="M13 20h14v3h3v2h-3v3h-3v3h-9v-3h-3v-3h-2v-2h3z" />
+      <path fill="#e1b083" d="M14 20h12v6h-2v3h-8v-2h-3v-4h1z" />
+      <path fill="#46343a" d="M12 20h4v2h-3v3h-1zm12 0h4v5h-1v-3h-3z" />
+      <path fill="#221e29" d="M15 23h2v3h-2zm8 0h2v3h-2zm-5 4h4v1h-4z" />
+      <path fill="#b97966" d="M14 26h2v1h-2zm11 0h2v1h-2z" />
+      <path fill="#4c6270" d="M8 36h4v-2h5v-2h8v2h5v2h4v4H6v-2h2z" />
+      <path fill="#658090" d="M10 36h4v-2h5v3h-3v3H9v-2h1z" />
+      <path fill="#985e56" d="M14 30h12v3h-3v4h-7v-3h-2z" />
+      <path fill="#c58c67" d="M16 30h8v1h-2v2h-5v1h-1z" />
+      <path fill="#d7ab72" d="M24 35h3v3h-3z" />
     </svg>
   )
 }
