@@ -1,68 +1,132 @@
-import { Badge } from "@/components/ui/badge"
-import { Card } from "@/components/ui/card"
+"use client"
+
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
+import { SceneBackdrop } from "@/components/rpg/scenes"
+import { PopHero } from "@/components/rpg/pop-hero"
+import { BookOpen, Sword, Wrench, Sparkles } from "lucide-react"
+import { SectionHeader } from "@/components/rpg/section-header"
+import { Reveal } from "@/components/rpg/reveal"
+import { PeekingCat } from "@/components/rpg/peeking-cat"
+import { Tilt } from "@/components/rpg/tilt"
 
 const skillCategories = [
   {
     category: "Languages",
+    bag: "Spellbook",
+    Icon: BookOpen,
+    color: "var(--gold)",
     skills: ["Java", "Python", "C#", "SQL", "JavaScript", "PHP", "HTML/CSS"],
-    color: "border-l-primary",
   },
   {
     category: "Frameworks & Libraries",
+    bag: "Equipment",
+    Icon: Sword,
+    color: "var(--epic)",
     skills: ["Laravel", "Angular", "React Native", "Unity"],
-    color: "border-l-secondary",
   },
   {
     category: "Tools & Technologies",
+    bag: "Toolbelt",
+    Icon: Wrench,
+    color: "var(--mp)",
     skills: ["Git", "Azure", "Docker", "Power BI"],
-    color: "border-l-accent",
   },
   {
     category: "Professional Skills",
+    bag: "Passive Abilities",
+    Icon: Sparkles,
+    color: "var(--xp)",
     skills: ["Problem-Solving", "Teamwork", "Communication", "Time Management", "Active Listening"],
-    color: "border-l-primary",
   },
 ]
 
-export function SkillsSection() {
-  return (
-    <section id="skills" className="py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-muted/30 to-background relative overflow-hidden">
-      {/* Floating orbs */}
-      <div className="absolute top-1/4 right-1/4 w-80 h-80 bg-secondary/20 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-primary/15 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1.5s'}} />
-      
-      {/* Diagonal lines pattern */}
-      <div className="absolute inset-0 opacity-5" style={{backgroundImage: 'repeating-linear-gradient(45deg, hsl(var(--primary)) 0px, hsl(var(--primary)) 1px, transparent 1px, transparent 50px)'}} />
-      
-      {/* Grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_1px,transparent_1px),linear-gradient(to_bottom,transparent_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-5" style={{backgroundImage: 'linear-gradient(to right, hsl(var(--primary) / 0.1) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary) / 0.1) 1px, transparent 1px)'}} />
-      <div className="container mx-auto max-w-5xl relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-balance bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">Skills & Technologies</h2>
-          <p className="text-xl text-muted-foreground">My technical toolkit</p>
-        </div>
+// Every bag shows the same number of slots, so switching tabs never changes the box's height
+const SLOTS = Math.ceil(Math.max(...skillCategories.map((c) => c.skills.length)) / 4) * 4
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {skillCategories.map((category, index) => (
-            <Card
-              key={index}
-              className={`p-8 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 border-l-4 ${category.color} hover:-translate-y-1 bg-gradient-to-br from-card to-card/50`}
+export function SkillsSection() {
+  const [selected, setSelected] = useState(0)
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const { category, Icon, color, skills } = skillCategories[selected]
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+    if (!(e.key in keys)) return
+    e.preventDefault()
+    const next = (selected + keys[e.key] + skillCategories.length) % skillCategories.length
+    setSelected(next)
+    tabs.current[next]?.focus()
+  }
+
+  return (
+    <section id="skills" data-theme="snow" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+      <SceneBackdrop scene="snow" />
+      <PopHero from="ground" scarf line="Brr! Pick a skill!" className="right-[14%] bottom-[22px] md:bottom-[max(30px,2.6vw)]" />
+      <div className="container mx-auto relative z-20 max-w-4xl">
+        <SectionHeader eyebrow="Skills & Technologies" title="Inventory" subtitle="My technical toolkit" />
+
+        <Reveal>
+          <Tilt max={2.5} className="rpg-panel p-5 sm:p-8 pt-8">
+            <span className="rpg-tab">Bag</span>
+            <PeekingCat className="right-8" delay={3200} />
+
+            <div
+              role="tablist"
+              aria-label="Skill bags"
+              className="relative z-[2] grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6"
+              onKeyDown={onKeyDown}
             >
-              <h3 className="text-xl font-semibold mb-6">{category.category}</h3>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <Badge
-                    key={skill}
-                    variant="outline"
-                    className="text-sm px-3 py-1.5 hover:bg-primary hover:text-primary-foreground hover:scale-105 transition-all cursor-default border-2"
-                  >
-                    {skill}
-                  </Badge>
-                ))}
+              {skillCategories.map(({ bag, Icon: BagIcon, color: bagColor, skills: bagSkills }, i) => (
+                <button
+                  key={bag}
+                  ref={(el) => {
+                    tabs.current[i] = el
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`bag-tab-${i}`}
+                  aria-selected={i === selected}
+                  aria-controls="bag-panel"
+                  tabIndex={i === selected ? 0 : -1}
+                  onClick={() => setSelected(i)}
+                  className="menu-choice !justify-center !gap-2 !px-2 font-pixel text-sm"
+                  style={i === selected ? ({ borderColor: bagColor, "--gold": bagColor } as CSSProperties) : undefined}
+                >
+                  <BagIcon className="h-4 w-4 shrink-0" style={{ color: bagColor }} aria-hidden />
+                  <span className="leading-tight text-center" style={{ color: i === selected ? bagColor : undefined }}>
+                    {bag}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{bagSkills.length}</span>
+                </button>
+              ))}
+            </div>
+
+            <div role="tabpanel" id="bag-panel" aria-labelledby={`bag-tab-${selected}`} className="relative z-[2]">
+              <div key={selected} className="swap-in">
+                <h3 className="font-pixel text-xl mb-5 flex items-center gap-2 text-parchment">
+                  <Icon className="h-5 w-5" style={{ color }} aria-hidden />
+                  {category}
+                  <span className="ml-auto font-pixel text-xs text-muted-foreground">
+                    {skills.length} / {SLOTS} slots
+                  </span>
+                </h3>
+                <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {skills.map((skill, i) => (
+                    <li
+                      key={skill}
+                      className="slot swap-in cursor-default"
+                      style={{ "--slot-color": color, animationDelay: `${i * 45}ms` } as CSSProperties}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                  {Array.from({ length: SLOTS - skills.length }, (_, i) => (
+                    <li key={`empty-${i}`} aria-hidden className="slot-empty" />
+                  ))}
+                </ul>
               </div>
-            </Card>
-          ))}
-        </div>
+            </div>
+          </Tilt>
+        </Reveal>
       </div>
     </section>
   )

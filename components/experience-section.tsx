@@ -1,4 +1,11 @@
-import { Card } from "@/components/ui/card"
+"use client"
+
+import { useRef, useState, type KeyboardEvent } from "react"
+import { SectionHeader } from "@/components/rpg/section-header"
+import { SceneBackdrop } from "@/components/rpg/scenes"
+import { PopHero } from "@/components/rpg/pop-hero"
+import { Reveal } from "@/components/rpg/reveal"
+import { Tilt } from "@/components/rpg/tilt"
 
 const experiences = [
   {
@@ -39,36 +46,152 @@ const experiences = [
   },
 ]
 
-export function ExperienceSection() {
+function StatusIcon({ active, small = false }: { active: boolean; small?: boolean }) {
   return (
-    <section id="experience" className="py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-muted/30 to-background relative overflow-hidden">
-      {/* Radial gradient orbs */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-radial from-primary/20 to-transparent rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-accent/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}} />
-      
-      {/* Grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_1px,transparent_1px),linear-gradient(to_bottom,transparent_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-5" style={{backgroundImage: 'linear-gradient(to right, hsl(var(--primary) / 0.1) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary) / 0.1) 1px, transparent 1px)'}} />
-      <div className="container mx-auto max-w-4xl relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-balance bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">Experience</h2>
-          <p className="text-xl text-muted-foreground">My professional journey</p>
-        </div>
-        <div className="space-y-6">
-          {experiences.map((exp, index) => (
-            <Card key={index} className="p-8 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 border-l-4 border-l-primary hover:-translate-y-1 bg-gradient-to-br from-card to-card/50">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
-                <div>
-                  <h3 className="text-xl font-semibold">{exp.role}</h3>
-                  <p className="text-muted-foreground">
-                    {exp.company} • {exp.location}
-                  </p>
-                </div>
-                <p className="text-sm text-muted-foreground mt-2 sm:mt-0">{exp.period}</p>
+    <span
+      aria-hidden
+      className={`shrink-0 flex items-center justify-center rounded-[4px] border-[3px] border-black font-pixel shadow-[2px_2px_0_#000] ${
+        small ? "h-8 w-8 text-base" : "h-10 w-10 text-lg"
+      } ${active ? "bg-gold text-ink" : "bg-xp text-ink"}`}
+    >
+      {active ? "!" : "✔"}
+    </span>
+  )
+}
+
+export function ExperienceSection() {
+  const [selected, setSelected] = useState(0)
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const panel = useRef<HTMLDivElement>(null)
+  const exp = experiences[selected]
+  const active = exp.period.includes("Present")
+  const last = experiences.length - 1
+
+  const choose = (i: number, focus = false) => {
+    const next = (i + experiences.length) % experiences.length
+    setSelected(next)
+    if (focus) tabs.current[next]?.focus()
+  }
+
+  // On phones the details sit below the list, so bring them into view when a quest is tapped
+  const pick = (i: number) => {
+    choose(i)
+    const el = panel.current
+    if (!el || window.innerWidth >= 768) return
+    const r = el.getBoundingClientRect()
+    if (r.top < 90 || r.top > window.innerHeight * 0.5) {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.scrollBy({ top: r.top - 100, behavior: smooth ? "smooth" : "auto" })
+    }
+  }
+
+  // Up/down (or left/right) moves through the quest list, like a game menu
+  const onKeyDown = (e: KeyboardEvent) => {
+    const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
+    if (e.key in keys) {
+      e.preventDefault()
+      choose(selected + keys[e.key], true)
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault()
+      choose(e.key === "Home" ? 0 : last, true)
+    }
+  }
+
+  return (
+    <section id="experience" data-theme="forest" className="relative overflow-hidden pt-28 pb-56 md:pb-72 px-4 sm:px-6 lg:px-8">
+      <SceneBackdrop scene="forest" />
+      <div className="container mx-auto relative z-20 max-w-6xl">
+        <SectionHeader eyebrow="Experience" title="Quest Log" subtitle="My professional journey" />
+
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 md:gap-10 items-start">
+          <Reveal>
+            <Tilt max={3} className="rpg-panel p-4 sm:p-5 pt-7 sm:pt-8">
+              <span className="rpg-tab">Quests</span>
+              <div role="tablist" aria-label="Quests" aria-orientation="vertical" className="relative z-[2] flex flex-col gap-2" onKeyDown={onKeyDown}>
+                {experiences.map((quest, i) => {
+                  const isActive = quest.period.includes("Present")
+                  const isSelected = i === selected
+                  return (
+                    <button
+                      key={i}
+                      ref={(el) => {
+                        tabs.current[i] = el
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`quest-tab-${i}`}
+                      aria-selected={isSelected}
+                      aria-controls="quest-panel"
+                      tabIndex={isSelected ? 0 : -1}
+                      onClick={() => pick(i)}
+                      className="menu-choice"
+                    >
+                      <StatusIcon active={isActive} small />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-pixel text-base sm:text-lg leading-tight text-parchment">{quest.role}</span>
+                        <span className="block text-sm text-muted-foreground truncate">{quest.company}</span>
+                        <span className="block font-mono text-xs text-gold/80 mt-0.5">{quest.period}</span>
+                      </span>
+                      <span aria-hidden className={`font-pixel text-gold transition-opacity ${isSelected ? "opacity-100 blink" : "opacity-0"}`}>
+                        ▶
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
-              <p className="text-muted-foreground mb-4 leading-relaxed">{exp.description}</p>
-              <p className="text-sm text-muted-foreground">{exp.technologies.join(" • ")}</p>
-            </Card>
-          ))}
+            </Tilt>
+          </Reveal>
+
+          <div ref={panel} className="md:sticky md:top-28">
+          <Reveal className="relative">
+            <PopHero from="right" line="A new quest awaits!" className="right-2 top-10" />
+            <Tilt
+              max={4}
+              data-cat-sides="top right"
+              className={`rpg-panel p-6 sm:p-8 ${active ? "rpg-panel-bright" : ""}`}
+              role="tabpanel"
+              id="quest-panel"
+              aria-labelledby={`quest-tab-${selected}`}
+            >
+              <span className={`rpg-tab ${active ? "" : "!text-xp !border-xp"}`}>
+                {active ? "Active Quest" : "Quest Complete"}
+              </span>
+              <div key={selected} className="swap-in relative z-[2]">
+                <div className="flex items-start gap-4 mb-4 mt-1">
+                  <StatusIcon active={active} />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-pixel text-xl sm:text-2xl text-parchment">{exp.role}</h3>
+                    <p className="text-muted-foreground">
+                      {exp.company} • {exp.location}
+                    </p>
+                    <p className="font-mono text-sm text-gold/90 mt-1">{exp.period}</p>
+                  </div>
+                </div>
+                <p className="text-muted-foreground mb-5 leading-relaxed">{exp.description}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-pixel text-xs uppercase tracking-wider text-gold/80 mr-1">Rewards</span>
+                  {exp.technologies.map((tech) => (
+                    <span key={tech} className="chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative z-[2] mt-7 pt-5 border-t-2 border-dashed border-gold-dim/40 flex items-center justify-between gap-3">
+                <button type="button" onClick={() => choose(selected - 1)} className="pixel-btn pixel-btn-ghost !text-sm !px-3 !py-1.5">
+                  ◀ Prev
+                </button>
+                <span className="font-pixel text-sm text-muted-foreground" aria-live="polite">
+                  Quest {selected + 1} / {experiences.length}
+                </span>
+                <button type="button" onClick={() => choose(selected + 1)} className="pixel-btn pixel-btn-ghost !text-sm !px-3 !py-1.5">
+                  Next ▶
+                </button>
+              </div>
+            </Tilt>
+          </Reveal>
+          </div>
         </div>
       </div>
     </section>

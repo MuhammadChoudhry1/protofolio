@@ -4,80 +4,66 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.22 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0 0);
-  --primary: oklch(0.45 0.15 240);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.35 0.12 220);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.95 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  --accent: oklch(0.42 0.18 260);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.88 0 0);
-  --input: oklch(0.88 0 0);
-  --ring: oklch(0.45 0.15 240);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.98 0 0);
-  --sidebar-foreground: oklch(0.22 0 0);
-  --sidebar-primary: oklch(0.45 0.15 240);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.95 0 0);
-  --sidebar-accent-foreground: oklch(0.22 0 0);
-  --sidebar-border: oklch(0.88 0 0);
-  --sidebar-ring: oklch(0.45 0.15 240);
-}
+  /* RPG palette */
+  --ink: #0a0c1b;
+  --panel-top: #1b2048;
+  --panel-bottom: #10132e;
+  --slot-bg: #0b0e24;
+  --gold: #f0c35a;
+  --gold-dim: #a3843f;
+  --parchment: #efe7d3;
+  --hp: #e5534b;
+  --mp: #4ea8ff;
+  --xp: #6fd38a;
+  --epic: #b48cff;
 
-.dark {
-  /* Updated color scheme for better visual hierarchy and contrast */
-  --background: oklch(0.12 0.015 250);
-  --foreground: oklch(0.96 0.005 250);
-  --card: oklch(0.16 0.015 250);
-  --card-foreground: oklch(0.96 0.005 250);
-  --popover: oklch(0.16 0.015 250);
-  --popover-foreground: oklch(0.96 0.005 250);
-  --primary: oklch(0.62 0.22 250);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.58 0.18 280);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.2 0.015 250);
-  --muted-foreground: oklch(0.62 0.01 250);
-  --accent: oklch(0.65 0.24 255);
-  --accent-foreground: oklch(0.12 0.015 250);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.22 0.015 250);
-  --input: oklch(0.22 0.015 250);
-  --ring: oklch(0.62 0.22 250);
-  --chart-1: oklch(0.62 0.22 250);
-  --chart-2: oklch(0.6 0.15 180);
-  --chart-3: oklch(0.65 0.12 120);
-  --chart-4: oklch(0.7 0.18 300);
-  --chart-5: oklch(0.6 0.2 60);
-  --sidebar: oklch(0.16 0.015 250);
-  --sidebar-foreground: oklch(0.96 0.005 250);
-  --sidebar-primary: oklch(0.62 0.22 250);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.2 0.015 250);
-  --sidebar-accent-foreground: oklch(0.96 0.005 250);
-  --sidebar-border: oklch(0.22 0.015 250);
-  --sidebar-ring: oklch(0.62 0.22 250);
+  --background: var(--ink);
+  --foreground: var(--parchment);
+  --card: #141838;
+  --card-foreground: var(--parchment);
+  --popover: #141838;
+  --popover-foreground: var(--parchment);
+  --primary: var(--gold);
+  --primary-foreground: #1a1405;
+  --secondary: var(--mp);
+  --secondary-foreground: var(--ink);
+  --muted: #161a3a;
+  --muted-foreground: #a3abd1;
+  --accent: var(--epic);
+  --accent-foreground: var(--ink);
+  --destructive: var(--hp);
+  --destructive-foreground: var(--parchment);
+  --border: #2c3366;
+  --input: #2c3366;
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--mp);
+  --chart-3: var(--xp);
+  --chart-4: var(--epic);
+  --chart-5: var(--hp);
+  --radius: 0.25rem;
+  --sidebar: #141838;
+  --sidebar-foreground: var(--parchment);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: #1a1405;
+  --sidebar-accent: #161a3a;
+  --sidebar-accent-foreground: var(--parchment);
+  --sidebar-border: #2c3366;
+  --sidebar-ring: var(--gold);
 }
 
 @theme inline {
   --font-sans: "Geist", "Geist Fallback";
   --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-pixel: var(--font-pixelify), ui-monospace, monospace;
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-gold-dim: var(--gold-dim);
+  --color-parchment: var(--parchment);
+  --color-hp: var(--hp);
+  --color-mp: var(--mp);
+  --color-xp: var(--xp);
+  --color-epic: var(--epic);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -102,9 +88,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -120,10 +106,581 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* night sky of tiny pixel stars */
+    background-image:
+      radial-gradient(1.5px 1.5px at 24px 36px, rgb(255 255 255 / 0.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 140px 90px, rgb(255 255 255 / 0.4) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 210px 170px, rgb(240 195 90 / 0.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 70px 220px, rgb(255 255 255 / 0.35) 50%, transparent 51%),
+      radial-gradient(1px 1px at 260px 40px, rgb(78 168 255 / 0.45) 50%, transparent 51%);
+    background-size: 300px 260px;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Menu window: gold frame, inner dark line, hard pixel drop shadow */
+  .rpg-panel {
+    position: relative;
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 3px solid var(--gold-dim);
+    border-radius: 6px;
+    box-shadow:
+      inset 0 0 0 2px var(--ink),
+      inset 0 0 0 3px rgb(240 195 90 / 0.22),
+      6px 6px 0 0 rgb(0 0 0 / 0.55);
+  }
+  .rpg-panel-bright {
+    border-color: var(--gold);
+  }
+
+  /* Boxes that lean toward the mouse (driven by <Tilt>) */
+  .tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.2s;
+  }
+  .tilt[data-tilting] {
+    transition:
+      transform 0.1s linear,
+      border-color 0.2s;
+  }
+  .tilt-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--gold) 20%, transparent),
+      transparent 65%
+    );
+    mix-blend-mode: screen;
+  }
+  .tilt[data-tilting] .tilt-glow {
+    opacity: 1;
+  }
+  .rpg-panel.tilt[data-tilting] {
+    border-color: var(--gold);
+  }
+
+  /* Carousel stage: the card on stage in front, neighbours leaning in at the sides */
+  .stage {
+    display: grid;
+    justify-items: center;
+    perspective: 1400px;
+    touch-action: pan-y;
+  }
+  .stage-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    width: 100%;
+    max-width: 42rem;
+    transition:
+      transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.45s,
+      filter 0.45s;
+  }
+  .stage-slide[data-offset="0"] {
+    z-index: 3;
+  }
+  .stage-slide[data-offset="-1"],
+  .stage-slide[data-offset="1"] {
+    z-index: 2;
+    opacity: 0.45;
+    filter: brightness(0.6) saturate(0.7);
+  }
+  .stage-slide[data-offset="-1"] {
+    transform: translateX(-90%) scale(0.85);
+  }
+  .stage-slide[data-offset="1"] {
+    transform: translateX(90%) scale(0.85);
+  }
+  .stage-slide[data-offset="-1"]:hover,
+  .stage-slide[data-offset="1"]:hover {
+    opacity: 0.75;
+    filter: brightness(0.85);
+  }
+  .stage-slide:not([data-offset="0"]):not([data-offset="-1"]):not([data-offset="1"]) {
+    z-index: 1;
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .stage-slide[data-offset="-1"] {
+      transform: translateX(-62%) scale(0.74) rotateY(-28deg);
+    }
+    .stage-slide[data-offset="1"] {
+      transform: translateX(62%) scale(0.74) rotateY(28deg);
+    }
+  }
+
+  /* Content that swaps in when a menu choice changes */
+  .swap-in {
+    animation: swap-in 0.28s steps(5) both;
+  }
+
+  /* A choice in a game menu list or tab row */
+  .menu-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      transform 0.15s;
+  }
+  .menu-choice:hover {
+    background: rgb(255 255 255 / 0.04);
+    border-color: color-mix(in oklab, var(--gold) 35%, transparent);
+  }
+  .menu-choice[aria-selected="true"] {
+    background: color-mix(in oklab, var(--gold) 14%, var(--slot-bg));
+    border-color: var(--gold);
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.4);
+  }
+  .menu-choice:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Empty inventory slot */
+  .slot-empty {
+    min-height: 3.5rem;
+    border: 2px dashed rgb(255 255 255 / 0.08);
+    border-radius: 4px;
+    background: rgb(0 0 0 / 0.18);
+  }
+
+  /* Label sitting on a panel's top edge */
+  .rpg-tab {
+    position: absolute;
+    top: -0.95rem;
+    left: 1.25rem;
+    padding: 0.1rem 0.6rem;
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    border-radius: 3px;
+    color: var(--gold);
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* Menu entry with a bobbing ▶ cursor on hover, focus or when current */
+  .menu-item {
+    position: relative;
+    padding-left: 1.1em;
+  }
+  .menu-item::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    font-size: 0.7em;
+    color: var(--gold);
+    opacity: 0;
+    transform: translate(-4px, -50%);
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+  .menu-item:hover::before,
+  .menu-item:focus-visible::before,
+  .menu-item[aria-current="true"]::before {
+    opacity: 1;
+    transform: translate(0, -50%);
+    animation: cursor-bob 0.7s steps(2) infinite;
+  }
+
+  /* Chunky pixel button */
+  .pixel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.3rem;
+    font-family: var(--font-pixel);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: var(--gold);
+    border: 3px solid #000;
+    border-radius: 3px;
+    box-shadow:
+      inset -3px -3px 0 rgb(0 0 0 / 0.25),
+      inset 3px 3px 0 rgb(255 255 255 / 0.35),
+      4px 4px 0 #000;
+    transition:
+      transform 0.08s,
+      box-shadow 0.08s,
+      filter 0.15s;
+  }
+  .pixel-btn:hover {
+    filter: brightness(1.08);
+    transform: translate(-1px, -1px);
+    box-shadow:
+      inset -3px -3px 0 rgb(0 0 0 / 0.25),
+      inset 3px 3px 0 rgb(255 255 255 / 0.35),
+      5px 5px 0 #000;
+  }
+  .pixel-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow:
+      inset -3px -3px 0 rgb(0 0 0 / 0.25),
+      inset 3px 3px 0 rgb(255 255 255 / 0.35),
+      1px 1px 0 #000;
+  }
+  .pixel-btn-ghost {
+    color: var(--parchment);
+    background: var(--panel-top);
+    border-color: var(--gold-dim);
+    box-shadow:
+      inset -3px -3px 0 rgb(0 0 0 / 0.3),
+      inset 3px 3px 0 rgb(255 255 255 / 0.08),
+      4px 4px 0 #000;
+  }
+  .pixel-btn-ghost:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Inventory slot */
+  .slot {
+    --slot-color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: var(--slot-bg);
+    border: 2px solid color-mix(in oklab, var(--slot-color) 55%, transparent);
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 1px #000,
+      inset 0 -4px 0 rgb(0 0 0 / 0.45);
+    transition:
+      transform 0.12s,
+      border-color 0.12s,
+      box-shadow 0.12s;
+  }
+  .slot:hover {
+    transform: translateY(-2px);
+    border-color: var(--slot-color);
+    box-shadow:
+      inset 0 0 0 1px #000,
+      inset 0 -4px 0 rgb(0 0 0 / 0.45),
+      0 0 14px color-mix(in oklab, var(--slot-color) 45%, transparent);
+  }
+
+  /* Stat bar */
+  .stat-bar {
+    height: 14px;
+    background: #05060f;
+    border: 2px solid #000;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px var(--gold-dim);
+    overflow: hidden;
+  }
+  .stat-bar > span {
+    display: block;
+    height: 100%;
+    width: var(--fill, 100%);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--bar-color) 0 8px,
+      color-mix(in oklab, var(--bar-color) 75%, white) 8px 10px
+    );
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.25);
+    animation: bar-fill 1.6s steps(24) both;
+    animation-delay: var(--delay, 0.2s);
+  }
+
+  /* Small chip for rewards / items used */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.75rem;
+    background: var(--slot-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted-foreground);
+  }
+
+  /* Scroll reveal (driven by <Reveal>) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+  .reveal[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal[data-shown="true"] .pop-in {
+    animation: pop-in 0.35s steps(4) both;
+    animation-delay: var(--delay, 0s);
+  }
+  .reveal:not([data-shown="true"]) .pop-in {
+    opacity: 0;
+  }
+
+  .blink {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* Pixel speech bubble for the cats */
+  .speech {
+    position: relative;
+    display: block;
+    padding: 1px 7px;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--ink);
+    background: var(--parchment);
+    border: 2px solid #000;
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 #000;
+    animation: pop-in 0.2s steps(3) both;
+  }
+  .speech::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -4px;
+    border: 4px solid transparent;
+    border-top-color: #000;
+  }
+
+  .zzz span {
+    position: absolute;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    color: var(--mp);
+    text-shadow: 1px 1px 0 #000;
+    opacity: 0.85;
+    animation: zzz 2.4s linear infinite both;
+  }
+
+  /* Scene animations */
+  .cloud {
+    animation: cloud-drift 80s linear infinite;
+  }
+  .firefly {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #e9ff8a;
+    box-shadow: 0 0 8px 3px rgb(220 255 120 / 0.55);
+    animation: firefly 4s ease-in-out infinite;
+  }
+  .snowflake {
+    position: absolute;
+    top: -12px;
+    background: #f2f8ff;
+    opacity: 0.85;
+    animation: snowfall 12s linear infinite;
+  }
+  .star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff6dc;
+    animation: twinkle 3s steps(2) infinite;
+  }
+  .cat-hop {
+    animation: cat-hop 0.55s ease-out;
+  }
+}
+
+/* Each section has its own colour theme; panels, tabs, chips and accents pick it up */
+[data-theme="meadow"] {
+  --gold: #a6e77f;
+  --gold-dim: #5c9a4e;
+  --panel-top: #18382d;
+  --panel-bottom: #10251e;
+  --slot-bg: #0b1a14;
+  --border: #2f5c45;
+}
+[data-theme="forest"] {
+  --gold: #d4f06a;
+  --gold-dim: #7d9a3a;
+  --panel-top: #14301f;
+  --panel-bottom: #0b1d13;
+  --slot-bg: #08150e;
+  --border: #2b4d33;
+}
+[data-theme="desert"] {
+  --gold: #ffc15a;
+  --gold-dim: #b0703a;
+  --panel-top: #3a1d22;
+  --panel-bottom: #231016;
+  --slot-bg: #1b0b10;
+  --border: #5e2c30;
+}
+[data-theme="snow"] {
+  --gold: #9fe0ff;
+  --gold-dim: #4f88b0;
+  --panel-top: #15304d;
+  --panel-bottom: #0c1d33;
+  --slot-bg: #081627;
+  --border: #2d4f73;
+}
+[data-theme="town"] {
+  --gold: #ffcf6b;
+  --gold-dim: #a8803f;
+  --panel-top: #221a44;
+  --panel-bottom: #130e2a;
+  --slot-bg: #0d0920;
+  --border: #3a2e66;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes firefly {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(6px, -10px);
+  }
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate(30px, 1700px);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes cat-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-46px);
+  }
+}
+
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -22px) scale(1.2);
+  }
+}
+
+
+
+@keyframes cursor-bob {
+  0% {
+    margin-left: 0;
+  }
+  50% {
+    margin-left: 3px;
+  }
+}
+
+@keyframes bar-fill {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal .pop-in {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
