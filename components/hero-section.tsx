@@ -66,10 +66,7 @@ export function HeroSection() {
 
         <Tilt max={2.5} className="rpg-panel character-card mx-auto w-full max-w-md">
           <PanelCat className="right-6" facing={-1} />
-          <div className="flex items-center justify-between gap-3 px-4 py-3 font-pixel text-sm text-gold sm:px-6">
-            <span>Character Status</span>
-            <span className="text-muted-foreground">Belfast, UK</span>
-          </div>
+          <div className="px-4 py-3 font-pixel text-sm text-gold sm:px-6">Character Status</div>
           <AdventurerPortrait className="block w-full border-y border-gold-dim" />
           <div className="px-4 py-5 sm:px-6">
             <dl className="grid gap-2 border-b border-gold-dim/35 pb-4 text-sm">

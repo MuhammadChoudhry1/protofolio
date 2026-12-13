@@ -12,7 +12,6 @@ const experiences = [
     role: "Customer Service Advisor",
     company: "BT Group",
     period: "Aug 2025 – Present",
-    location: "Belfast",
     highlights: [
       {
         title: "Billing Department",
@@ -35,7 +34,6 @@ const experiences = [
     role: "Customer Service Advisor",
     company: "Firstsource Solutions Ltd",
     period: "Jun 2022 – Oct 2022",
-    location: "Belfast",
     highlights: [
       {
         title: "Customer Accounts",
@@ -165,9 +163,7 @@ export function ExperienceSection() {
                   <StatusIcon active={active} />
                   <div className="min-w-0 flex-1">
                     <h3 className="font-pixel text-xl sm:text-2xl text-parchment">{exp.role}</h3>
-                    <p className="text-muted-foreground">
-                      {exp.company} • {exp.location}
-                    </p>
+                    <p className="text-muted-foreground">{exp.company}</p>
                     <p className="font-mono text-sm text-gold/90 mt-1">{exp.period}</p>
                   </div>
                 </div>

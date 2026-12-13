@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import { Github, Linkedin, Mail, Phone } from "lucide-react"
 import { SceneBackdrop } from "@/components/rpg/scenes"
 import { PopHero } from "@/components/rpg/pop-hero"
 import { SectionHeader } from "@/components/rpg/section-header"
@@ -48,11 +48,6 @@ export function ContactSection() {
                 <Phone className="size-5 text-gold" aria-hidden />
                 <dt>Phone</dt>
                 <dd><a href={`tel:${portfolioContact.phone}`}>{portfolioContact.phoneLabel}</a></dd>
-              </div>
-              <div className="contact-line">
-                <MapPin className="size-5 text-gold" aria-hidden />
-                <dt>Location</dt>
-                <dd>Belfast, United Kingdom</dd>
               </div>
             </dl>
           </Tilt>

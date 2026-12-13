@@ -1,6 +1,6 @@
 # Muhammad Choudhry's portfolio
 
-I'm a computer science graduate in Belfast. I use this site to share my work experience, the projects I've built, and the tools I work with. It's styled like a pixel-art RPG, with a different landscape for each section and a cat that follows you as you scroll.
+I'm a computer science graduate. I use this site to share my work experience, the projects I've built, and the tools I work with. It's styled like a pixel-art RPG, with a different landscape for each section and a cat that follows you as you scroll.
 
 [Explore the live portfolio](https://protofolio-fjlj.vercel.app/)
 
